@@ -26,7 +26,9 @@ package xyz.gabriwar.warpedpixeldungeon.actors.mobs.pets;
 
 import xyz.gabriwar.warpedpixeldungeon.Dungeon;
 import xyz.gabriwar.warpedpixeldungeon.actors.Char;
+import xyz.gabriwar.warpedpixeldungeon.actors.blobs.Freezing;
 import xyz.gabriwar.warpedpixeldungeon.actors.buffs.Buff;
+import xyz.gabriwar.warpedpixeldungeon.actors.buffs.Chill;
 import xyz.gabriwar.warpedpixeldungeon.actors.buffs.Frost;
 import xyz.gabriwar.warpedpixeldungeon.mechanics.Ballistica;
 import xyz.gabriwar.warpedpixeldungeon.messages.Messages;
@@ -49,6 +51,11 @@ public class BlueDragon extends PET implements Callback {
 		cooldown = 1000;
 		regen = 1;
 		regenChance = 0.1f;
+
+		//a dragon of frost: cold does not bite it (the Freezing cloud, and the Frost/Chill it lays)
+		immunities.add( Freezing.class );
+		immunities.add( Frost.class );
+		immunities.add( Chill.class );
 	}
 
 	@Override

@@ -31,6 +31,7 @@ import xyz.gabriwar.warpedpixeldungeon.actors.blobs.Blob;
 import xyz.gabriwar.warpedpixeldungeon.actors.buffs.BlobImmunity;
 import xyz.gabriwar.warpedpixeldungeon.actors.buffs.Buff;
 import xyz.gabriwar.warpedpixeldungeon.actors.buffs.Burning;
+import xyz.gabriwar.warpedpixeldungeon.actors.hero.Hero;
 import xyz.gabriwar.warpedpixeldungeon.messages.Messages;
 import xyz.gabriwar.warpedpixeldungeon.net.NetDialogs;
 import xyz.gabriwar.warpedpixeldungeon.scenes.GameScene;
@@ -70,8 +71,8 @@ public class BlackMarketDealer extends NPC {
 	@Override
 	public void damage( int dmg, Object src ){
 		//a gas drifting through the cellar is weather, not an attack
-		if (src instanceof Blob || src instanceof Class && Blob.class.isAssignableFrom( (Class) src )) return;
-		provoke();
+		//if (src instanceof Blob || src instanceof Class && Blob.class.isAssignableFrom( (Class) src )) return;
+		if (src instanceof Hero) provoke();
 	}
 
 	//a gas that paralyses or chokes him is still the weather: only a buff somebody meant

@@ -28,6 +28,7 @@ import xyz.gabriwar.warpedpixeldungeon.Dungeon;
 import xyz.gabriwar.warpedpixeldungeon.actors.Actor;
 import xyz.gabriwar.warpedpixeldungeon.actors.Char;
 import xyz.gabriwar.warpedpixeldungeon.actors.buffs.Buff;
+import xyz.gabriwar.warpedpixeldungeon.actors.buffs.Burning;
 import xyz.gabriwar.warpedpixeldungeon.actors.buffs.MagicalSleep;
 import xyz.gabriwar.warpedpixeldungeon.actors.buffs.Paralysis;
 import xyz.gabriwar.warpedpixeldungeon.actors.hero.Hero;
@@ -161,6 +162,12 @@ public abstract class PET extends Mob {
 		if (Random.Float() < regenChance && HP < HT) {
 			HP += regen;
 			HP = Math.min(HP, HT);
+		}
+		//Burning only lets water put it out on a char that is not flying, and every dragon hovers:
+		//standing in a pool has to douse them here, or they would burn down over the water
+		if (Dungeon.level != null && pos >= 0 && pos < Dungeon.level.water.length
+				&& Dungeon.level.water[pos] && buff( Burning.class ) != null){
+			Buff.detach( this, Burning.class );
 		}
 		return super.act();
 	}

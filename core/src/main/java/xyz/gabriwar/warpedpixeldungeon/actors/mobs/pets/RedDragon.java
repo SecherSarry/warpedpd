@@ -28,6 +28,8 @@ import xyz.gabriwar.warpedpixeldungeon.Dungeon;
 import xyz.gabriwar.warpedpixeldungeon.actors.Char;
 import xyz.gabriwar.warpedpixeldungeon.actors.blobs.Blob;
 import xyz.gabriwar.warpedpixeldungeon.actors.blobs.Fire;
+import xyz.gabriwar.warpedpixeldungeon.actors.buffs.Burning;
+import xyz.gabriwar.warpedpixeldungeon.actors.buffs.Heatstroke;
 import xyz.gabriwar.warpedpixeldungeon.mechanics.Ballistica;
 import xyz.gabriwar.warpedpixeldungeon.messages.Messages;
 import xyz.gabriwar.warpedpixeldungeon.scenes.GameScene;
@@ -48,6 +50,11 @@ public class RedDragon extends PET implements Callback {
 		cooldown = 1000;
 		regen = 1;
 		regenChance = 0.1f;
+
+		//a dragon of fire: its own breath cannot set it alight, and the heat of the floor
+		//(Heatstroke, the climate's tick damage) does not cook it either
+		immunities.add( Burning.class );
+		immunities.add( Heatstroke.class );
 	}
 
 	@Override
