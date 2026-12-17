@@ -25,6 +25,8 @@ import xyz.gabriwar.warpedpixeldungeon.Assets;
 import xyz.gabriwar.warpedpixeldungeon.Dungeon;
 import xyz.gabriwar.warpedpixeldungeon.items.Heap;
 import xyz.gabriwar.warpedpixeldungeon.items.Item;
+import xyz.gabriwar.warpedpixeldungeon.items.potions.Potion;
+import xyz.gabriwar.warpedpixeldungeon.plants.Plant;
 import xyz.gabriwar.warpedpixeldungeon.items.armor.Armor;
 import xyz.gabriwar.warpedpixeldungeon.items.rings.Ring;
 import xyz.gabriwar.warpedpixeldungeon.items.wands.Wand;
@@ -59,6 +61,8 @@ public class ItemSlot extends Button {
 	protected Item       item;
 	protected BitmapText status;
 	protected BitmapText extra;
+	protected RenderedTextBlock name;
+	private String nameText;
 	protected Image      itemIcon;
 	protected BitmapText level;
 	
@@ -118,6 +122,7 @@ public class ItemSlot extends Button {
 		
 		extra = new BitmapText( PixelScene.pixelFont);
 		add(extra);
+
 		
 		level = new BitmapText( PixelScene.pixelFont);
 		add(level);
@@ -297,6 +302,7 @@ public class ItemSlot extends Button {
 			}
 		}
 
+
 		if (itemIcon != null){
 			//center the icon slightly if there is enough room
 			if (width >= 24 || height >= 24) {
@@ -331,6 +337,7 @@ public class ItemSlot extends Button {
 	
 		//last, so the quality frame and plate can read where the texts ended up
 		layoutQuality();
+		placeName();
 	}
 
 	public void alpha( float value ){
@@ -432,6 +439,7 @@ public class ItemSlot extends Button {
 
 		if (item == null){
 			status.visible = extra.visible = level.visible = false;
+			setName( null );
 			if (enchLvl != null) enchLvl.text(null);
 			return;
 		} else {
@@ -468,6 +476,8 @@ public class ItemSlot extends Button {
 		refreshEnchText();
 
 		status.text( item.status() );
+		//only seeds and known potions: the rest read from their art
+		setName( showsName( item ) ? nameOf( item ) : null );
 
 		//thrown weapons on their last use show quantity in orange, unless they are single-use
 		if (item instanceof MissileWeapon
@@ -555,6 +565,7 @@ public class ItemSlot extends Button {
 		sprite.alpha( alpha );
 		status.alpha( alpha );
 		extra.alpha( alpha );
+		if (name != null) name.alpha(alpha);
 		level.alpha( alpha );
 		if (itemIcon != null) itemIcon.alpha( alpha );
 	}
@@ -569,14 +580,53 @@ public class ItemSlot extends Button {
 
 	}
 
+	/** The item's name, made through PixelScene so the game's zoomed font renders it; a change
+	 *  makes a fresh block, an empty slot none. */
+	/** A seed says its plant, not "seed of ...": the slot has room for one word. */
+	private static String nameOf( Item item ){
+		if (item instanceof Plant.Seed){
+			Class<? extends Plant> plant = ((Plant.Seed) item).getPlantClass();
+			if (plant != null) return Messages.get( plant, "name" );
+		}
+		return item.name();
+	}
+	/** Whether a slot says the item's name: every seed, and a potion once it is known. */
+	private static boolean showsName( Item item ){
+		return item instanceof Plant.Seed || (item instanceof Potion && item.isIdentified());
+	}
+	private void setName( String text ){
+		if (text == null ? nameText == null : text.equals( nameText )) return;
+		nameText = text;
+		if (name != null){
+			remove(name);
+			name = null;
+		}
+		if (text == null || text.isEmpty()) return;
+		name = PixelScene.renderTextBlock( text, 5 );
+		add(name);
+		placeName();
+	}
+
+	/** Its spot: the bottom of the slot, centred, never running off to the left of it. */
+	private void placeName(){
+		if (name == null) return;
+		name.maxWidth( Math.max( 8, (int)(width - margin.left - margin.right) ) );
+		name.setPos( Math.max( x + margin.left, x + (width - name.width()) / 2f ),
+				y + height - name.height() - margin.bottom );
+		PixelScene.align(name);
+		bringToFront(name);
+	}
+
 	public void textVisible( boolean visible ){
 		if (visible){
 			add(status);
 			add(extra);
+			if (name != null) add(name);
 			add(level);
 		} else {
 			remove(status);
 			remove(extra);
+			if (name != null) remove(name);
 			remove(level);
 		}
 	}
