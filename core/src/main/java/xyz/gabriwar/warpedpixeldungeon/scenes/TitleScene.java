@@ -470,7 +470,7 @@ public class TitleScene extends PixelScene {
 			if (updateShown || installShown){
 				textColor(ColorMath.interpolate( 0xFFFFFF, Window.SHPX_COLOR, 0.5f + (float)Math.sin(Game.timeTotal*5)/2f));
 				//once per launch the news comes to the player, after the title has faded in
-				if (!Updates.prompted && alpha() == 1f){
+				if (!Updates.prompted && alpha() == 1f && false){
 					Updates.prompted = true;
 					WarpedPixelDungeon.scene().addToFront( new WndUpdate() );
 				}
@@ -481,7 +481,7 @@ public class TitleScene extends PixelScene {
 
 		@Override
 		protected void onClick() {
-			if (Updates.updateAvailable() || Updates.isInstallable()){
+			if (Updates.updateAvailable() || Updates.isInstallable() && false) {
 				WarpedPixelDungeon.scene().addToFront( new WndUpdate() );
 			} else {
 				ChangesScene.changesSelected = ChangesScene.NEWEST;
