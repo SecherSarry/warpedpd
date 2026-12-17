@@ -285,13 +285,16 @@ public abstract class Level implements Bundlable {
 		Random.pushGenerator( Dungeon.seedCurDepth() );
 
 		//TODO maybe just make this part of RegularLevel?
-		if (!Dungeon.bossLevel() && Dungeon.branch == 0) {
+		if (!Dungeon.bossLevel() && Dungeon.branch == 0 && ((Dungeon.depth >= 1 && Dungeon.depth <= 25)
+														|| (Dungeon.depth >= 31 && Dungeon.depth <= 33)
+														|| (Dungeon.depth >= 56 && Dungeon.depth <= 64))) {
 
 			addItemToSpawn(Generator.random(Generator.Category.FOOD));
 
 			if (Dungeon.posNeeded()) {
 				Dungeon.LimitedDrops.STRENGTH_POTIONS.count++;
 				addItemToSpawn( new PotionOfStrength() );
+				GLog.i("已生成力量");
 			}
 			if (Dungeon.souNeeded()) {
 				Dungeon.LimitedDrops.UPGRADE_SCROLLS.count++;
@@ -302,10 +305,12 @@ public abstract class Level implements Bundlable {
 				if (!Dungeon.isChallenged(Challenges.NO_SCROLLS) || Dungeon.LimitedDrops.UPGRADE_SCROLLS.count%2 != 0){
 					addItemToSpawn(new ScrollOfUpgrade());
 				}
+				GLog.i("已生成升级");
 			}
 			if (Dungeon.asNeeded()) {
 				Dungeon.LimitedDrops.ARCANE_STYLI.count++;
 				addItemToSpawn( new Stylus() );
+				GLog.i("已生成刻笔");
 			}
 			if ( Dungeon.enchStoneNeeded() ){
 				Dungeon.LimitedDrops.ENCH_STONE.drop();
