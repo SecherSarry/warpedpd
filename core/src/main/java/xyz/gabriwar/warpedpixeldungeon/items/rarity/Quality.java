@@ -29,14 +29,12 @@ import xyz.gabriwar.warpedpixeldungeon.actors.Char;
 import xyz.gabriwar.warpedpixeldungeon.actors.buffs.Barrier;
 import xyz.gabriwar.warpedpixeldungeon.actors.Actor;
 import xyz.gabriwar.warpedpixeldungeon.actors.buffs.Buff;
-import xyz.gabriwar.warpedpixeldungeon.actors.buffs.Roots;
 import xyz.gabriwar.warpedpixeldungeon.actors.hero.Hero;
 import xyz.gabriwar.warpedpixeldungeon.actors.hero.skills.SkillInteractions;
 import xyz.gabriwar.warpedpixeldungeon.actors.mobs.Mimic;
 import xyz.gabriwar.warpedpixeldungeon.actors.mobs.Mob;
 import xyz.gabriwar.warpedpixeldungeon.actors.mobs.npcs.NPC;
 import xyz.gabriwar.warpedpixeldungeon.effects.FloatingText;
-import xyz.gabriwar.warpedpixeldungeon.effects.Speck;
 import xyz.gabriwar.warpedpixeldungeon.items.Item;
 import xyz.gabriwar.warpedpixeldungeon.items.armor.Armor;
 import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Afterimage;
@@ -55,12 +53,11 @@ import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Eldritch;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Horror;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Kinetic;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Luck;
+import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Slashing;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Poison;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Projecting;
-import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Slashing;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Unstable;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Venomous;
-import xyz.gabriwar.warpedpixeldungeon.items.weapon.melee.MeleeWeapon;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.melee.Sickle;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.melee.WarScythe;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.melee.gun.Gun;
@@ -519,7 +516,10 @@ public class Quality implements Bundlable {
 
 	//enchantments that count as one for every no-duplicate rule (Luck and Slashing run the same code)
 	private static final Class<?>[][] KIN = {
-			{ Venomous.class, Poison.class }, { Eldritch.class, Horror.class }, { Luck.class, Slashing.class }
+			{ Venomous.class, Poison.class }, { Eldritch.class, Horror.class },
+			//Slashing is retired from the pools but old weapons still carry it, and it is still
+			//Luck's twin: the same enchantment under another name
+			{ Luck.class, Slashing.class }
 	};
 
 	/** whether two enchantments are the same class or kin */

@@ -5,6 +5,9 @@
  * Shattered Pixel Dungeon
  * Copyright (C) 2014-2026 Evan Debenham
  *
+ * Warped Pixel Dungeon
+ * Copyright (C) 2026 Gabriel Duarte Guerra (gabriwar)
+ *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
@@ -22,50 +25,22 @@
 package xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments;
 
 import xyz.gabriwar.warpedpixeldungeon.actors.Char;
-import xyz.gabriwar.warpedpixeldungeon.actors.buffs.Buff;
-import xyz.gabriwar.warpedpixeldungeon.actors.buffs.Poison;
-import xyz.gabriwar.warpedpixeldungeon.effects.CellEmitter;
-import xyz.gabriwar.warpedpixeldungeon.effects.fx.enchant.EnchantFx;
-import xyz.gabriwar.warpedpixeldungeon.effects.fx.enchant.EnchantLooks;
-import xyz.gabriwar.warpedpixeldungeon.effects.fx.enchant.rows.ElementRows;
-import xyz.gabriwar.warpedpixeldungeon.effects.particles.PoisonParticle;
-import xyz.gabriwar.warpedpixeldungeon.items.rarity.Quality;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.Weapon;
 import xyz.gabriwar.warpedpixeldungeon.sprites.ItemSprite;
-import com.watabou.utils.Random;
 
+/**
+ * Retired enchantment: an empty shell that exists only so a save naming it can still be read.
+ * Poison is the live one (it kept the same name all along); this was its stronger twin under
+ * the very same name, so it was taken out of every pool and Weapon.restoreFromBundle drops it
+ * on load, leaving the weapon unenchanted rather than carrying a dead effect.
+ */
+@Deprecated
 public class Venomous extends Weapon.Enchantment {
 
-	private static ItemSprite.Glowing PURPLE = new ItemSprite.Glowing( 0x4400AA );
+	private static final ItemSprite.Glowing PURPLE = new ItemSprite.Glowing( 0x4400AA );
 
 	@Override
-	public int proc(Weapon weapon, Char attacker, Char defender, int damage) {
-		int level = Math.max( 0, weapon.buffedLvl() );
-
-		// flat 25% proc chance, effect scales with level
-		float procChance = 1/4f * procChanceMultiplier(attacker);
-		if (Random.Float() < procChance) {
-
-			float powerMulti = Math.max(1f, procChance);
-
-			//delays the poison's damage by 3 turns if the enemy had no poison on them already
-			Poison poison = defender.buff(Poison.class);
-			boolean fresh = poison == null;
-			if (poison == null) {
-				poison = Buff.affect(defender, Poison.class);
-				poison.delay(3f);
-				poison = defender.buff(Poison.class);
-			}
-			if (poison != null){
-				poison.extend(powerMulti * ((level / 2f) + 3) * power()); //scales with enchantment level
-			}
-			CellEmitter.center(defender.pos).burst(PoisonParticle.SPLASH, 5);
-			//no poison took (a foe it cannot touch): nothing to show
-			if (poison != null) EnchantFx.proc( EnchantLooks.of( getClass() ), attacker, defender, ElementRows.venomStrength( fresh, level() ), level(),
-					Quality.isVestige( weapon, this ) ? EnchantFx.ECHO : 0, ElementRows.venomous() );
-
-		}
-
+	public int proc( Weapon weapon, Char attacker, Char defender, int damage ) {
 		return damage;
 	}
 

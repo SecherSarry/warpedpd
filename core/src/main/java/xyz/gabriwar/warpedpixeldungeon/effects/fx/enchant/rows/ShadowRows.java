@@ -818,29 +818,6 @@ public final class ShadowRows {
 		return out;
 	}
 
-	/** Mirror image's images made (they were not in `had`): see the list's. Any thread. */
-	public static void mirrorimage( Char wearer, Char attacker, int level, int flags, Set<Mob> had ){
-		mirrorimage( wearer, attacker, level, flags, made( had ) );
-	}
-
-	/** Mirror image's images (their sprites): the ward (a vestige's echo with flags ECHO), a ring of
-	 *  six mirror glints round the wearer and each image (the first RICH) stepping out of him, a
-	 *  ghost of him sliding to its place. Nothing with no image. Any thread. */
-	public static void mirrorimage( Char wearer, Char attacker, int level, int flags, final List<CharSprite> images ){
-		if (wearer == null || images == null || images.isEmpty()) return;
-		EnchantFx.ward( EnchantLooks.of( xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Mirrorimage.class ), wearer, attacker,
-				0.7f, level, flags, b -> {
-					if (!full( b ) || b.ds == null) return;
-					for (int i = 0; i < Math.min( RICH, images.size() ); i++) slide( b, images.get( i ), false );
-					for (int i = 0; i < 6; i++){
-						float a = (float)(2 * Math.PI * i / 6);
-						FxParticle p = b.lit( b.cx + (float)Math.cos( a ) * 9f, b.cy + (float)Math.sin( a ) * 5f, FxBudget.P2 );
-						if (p == null) break;
-						p.look( FxFrames.STAR4_5 ).paint( b.c( b.look.glow ) ).life( 0.35f ).alpha( b.a( 1f ), 0.03f * i, 0.15f ).snap();
-					}
-				} );
-	}
-
 	/** Mirroring's images made (they were not in `had`): see the list's. Any thread. */
 	public static void mirroring( Char wearer, Char attacker, int level, int flags, Set<Mob> had ){
 		mirroring( wearer, attacker, level, flags, made( had ) );

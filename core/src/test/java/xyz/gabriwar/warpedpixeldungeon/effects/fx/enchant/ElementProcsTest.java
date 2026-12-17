@@ -84,7 +84,6 @@ import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Parasitic;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Poison;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Shocking;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Surging;
-import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Venomous;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.melee.Longsword;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.melee.Sword;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.melee.relic.NeptunusTrident;
@@ -472,7 +471,6 @@ public class ElementProcsTest {
 				e.proc( s, h, r, 10 );
 			};
 		} ) );
-		ROWS.add( weapon( "Venomous", true, Venomous::new ) );
 		ROWS.add( weapon( "Blocking", false, Blocking::new ) );
 		ROWS.add( new Row( "Elastic", false, t -> {
 			Elastic e = new Elastic();
@@ -795,7 +793,6 @@ public class ElementProcsTest {
 		LOOKS.add( new Look( "Shocking first", Shocking.class, Kind.PROC, true, false, () -> ElementRows.shock( 0, -1 ) ) );
 		LOOKS.add( new Look( "Shocking struck", Shocking.class, Kind.PROC, true, false, () -> ElementRows.shock( 2, -1 ) ) );
 		LOOKS.add( new Look( "Kinetic", Kinetic.class, Kind.PROC, false, false, () -> ElementRows.kinetic( 1.2f ) ) );
-		LOOKS.add( new Look( "Venomous", Venomous.class, Kind.PROC, true, true, ElementRows::venomous ) );
 		LOOKS.add( new Look( "Blocking", Blocking.class, Kind.BLOCK, true, false, ElementRows::blocking ) );
 		LOOKS.add( new Look( "Blooming", Blooming.class, Kind.PROC, true, false, () -> ElementRows.blooming( cells, at( 6, 6 ) ) ) );
 		LOOKS.add( new Look( "Elastic", Elastic.class, Kind.PROC, true, false, ElementRows::elastic ) );
@@ -986,14 +983,13 @@ public class ElementProcsTest {
 		assertTrue( "the first's echo is fuller: " + rich[0] + " > " + past[0], rich[0] > past[0] );
 	}
 
-	/** Blazing on a foe fire cannot touch, Venomous on one poison cannot, Chilling on one cold cannot,
+	/** Blazing on a foe fire cannot touch, Chilling on one cold cannot,
 	 *  and AntiMagic's roll on a magic that did nothing: nothing happens, so nothing shows and nothing
 	 *  stings; the same blows on a plain rat do. */
 	@Test
 	public void aBiteThatTookNothingShowsNothing() throws Exception {
 		Object[][] cases = {
 				{ Blazing.class, Burning.class },
-				{ Venomous.class, xyz.gabriwar.warpedpixeldungeon.actors.buffs.Poison.class },
 				{ Chilling.class, xyz.gabriwar.warpedpixeldungeon.actors.buffs.Chill.class } };
 		Random.pushGenerator( SEED );
 		try {
@@ -1015,7 +1011,6 @@ public class ElementProcsTest {
 							immunities.add( shrugs );
 						}
 					}, at( 6, 6 ), 500 ) : rat( at( 6, 6 ) );
-					if (c[0] == Venomous.class) bareScene( rig.layers );
 					int lights = 0;
 					heard.clear();
 					for (int i = 0; i < 24; i++){
@@ -1107,7 +1102,6 @@ public class ElementProcsTest {
 		VESTIGES.add( Blazing.class );
 		VESTIGES.add( Chilling.class );
 		VESTIGES.add( Shocking.class );
-		VESTIGES.add( Venomous.class );
 		VESTIGES.add( Blocking.class );
 		VESTIGES.add( Blooming.class );
 		VESTIGES.add( Elastic.class );
@@ -1140,7 +1134,6 @@ public class ElementProcsTest {
 					h.belongings.weapon = w;
 					Char foe = c == Holy.class ? body( new Skeleton(), at( 6, 6 ), 500 ) : rat( at( 6, 6 ) );
 					if (c == Shocking.class) rat( at( 7, 6 ) );
-					if (c == Venomous.class) bareScene( rig.layers );
 					EnchantLook look = EnchantLooks.of( c );
 					boolean fired = false;
 					for (int i = 0; i < 60 && !fired; i++){
@@ -1335,7 +1328,6 @@ public class ElementProcsTest {
 			{ "items/weapon/enchantments/Poison.java", 1, 0 },
 			{ "items/weapon/enchantments/Shocking.java", 1, 2 },
 			{ "items/weapon/enchantments/Surging.java", 1, 1 },
-			{ "items/weapon/enchantments/Venomous.java", 1, 1 },
 			//the area's module (new since 37d849aba: as the core left it) and the rows' own, never a
 			//call of the game's Random
 			{ "effects/fx/modules/EnchantArea.java", 0, 0 },
@@ -1376,3 +1368,4 @@ public class ElementProcsTest {
 		return new String( Files.readAllBytes( f.toPath() ), "UTF-8" );
 	}
 }
+

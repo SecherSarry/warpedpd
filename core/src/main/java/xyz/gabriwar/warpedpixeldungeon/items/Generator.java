@@ -1371,7 +1371,7 @@ public class Generator {
 			for (int i = 0; i < cat.dropped; i++) Random.Long();
 		}
 
-		int i = Random.chances( cat.probs );
+		int i = Random.chances( cat.defaultProbs );
 
 		if (cat.defaultProbs != null && cat.seed != null){
 			Random.popGenerator();
@@ -1383,7 +1383,7 @@ public class Generator {
 			return null;
 		}
 
-		cat.probs[i]--;
+		//cat.probs[i]--;
 		return (Artifact) Reflection.newInstance((Class<? extends Artifact>) cat.classes[i]).random();
 
 	}

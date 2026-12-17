@@ -82,7 +82,6 @@ import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Chilling;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Corrupting;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Crystal;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Elastic;
-import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Eldritch;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Grim;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Kinetic;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Lucky;
@@ -90,7 +89,6 @@ import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Projecting;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Shocking;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Unstable;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Vampiric;
-import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Venomous;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Vorpal;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.melee.MeleeWeapon;
 import xyz.gabriwar.warpedpixeldungeon.levels.Level;
@@ -121,10 +119,8 @@ public class ElementalStrike extends ArmorAbility {
 		effectTypes.put(Chilling.class,     MagicMissile.FROST_CONE);
 		effectTypes.put(Kinetic.class,      MagicMissile.FORCE_CONE);
 		effectTypes.put(Shocking.class,     MagicMissile.SPARK_CONE);
-		effectTypes.put(Venomous.class,     MagicMissile.POISON_CONE);
 		effectTypes.put(Blocking.class,     MagicMissile.WARD_CONE);
 		effectTypes.put(Blooming.class,     MagicMissile.FOLIAGE_CONE);
-		effectTypes.put(Eldritch.class,     MagicMissile.SHADOW_CONE);
 		effectTypes.put(Elastic.class,      MagicMissile.FORCE_CONE);
 		effectTypes.put(Lucky.class,        MagicMissile.RAINBOW_CONE);
 		effectTypes.put(Projecting.class,   MagicMissile.PURPLE_CONE);
@@ -182,8 +178,6 @@ public class ElementalStrike extends ArmorAbility {
 		effectTypes.put(xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Parasitic.class, MagicMissile.FOLIAGE_CONE);
 		portedEffects.add(xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Poison.class);
 		effectTypes.put(xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Poison.class, MagicMissile.POISON_CONE);
-		portedEffects.add(xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Slashing.class);
-		effectTypes.put(xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Slashing.class, MagicMissile.BLOOD_CONE);
 		portedEffects.add(xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Surging.class);
 		effectTypes.put(xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Surging.class, MagicMissile.SPARK_CONE);
 		portedEffects.add(xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Vicious.class);
@@ -473,20 +467,6 @@ public class ElementalStrike extends ArmorAbility {
 				hero.buff(Kinetic.ConservedDamage.class).detach();
 			}
 
-		//*** Venomous **
-		} else if (ench instanceof Venomous){
-			for (Char ch : affected){
-				if (ch != primaryTarget) {
-					Poison p = ch.buff(Poison.class);
-					if (p == null) {
-						p = Buff.affect(ch, Poison.class);
-						p.delay(3f);
-					}
-					//22 total damage at base
-					p.extend(powerMulti*10);
-				}
-			}
-
 		//*** Blooming ***
 		} else if (ench instanceof Blooming){
 			for (Char ch : affected){
@@ -515,12 +495,6 @@ public class ElementalStrike extends ArmorAbility {
 						true,
 						true,
 						ElementalStrike.this);
-			}
-
-		//*** Eldritch ***
-		} else if (ench instanceof Eldritch){
-			for (Char ch : affected){
-				Buff.affect(ch, Terror.class, powerMulti*10).object = hero.id();
 			}
 
 		//*** Lucky ***

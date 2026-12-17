@@ -54,7 +54,7 @@ import xyz.gabriwar.warpedpixeldungeon.items.weapon.curses.Annoying;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.curses.Dazzling;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Blazing;
 import xyz.gabriwar.warpedpixeldungeon.sprites.ItemSpriteSheet;
-import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Venomous;
+import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Poison;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.melee.Sword;
 import xyz.gabriwar.warpedpixeldungeon.levels.Level;
 import xyz.gabriwar.warpedpixeldungeon.levels.Terrain;
@@ -617,7 +617,7 @@ public class EnchantFxTest {
 	@Test
 	public void aBlowEndingInItsProcDrawsTheStampedStarAndNoBloodBurst(){
 		CharSprite a = rig.rat( at( 5, 6 ) ), d = rig.rat( at( 6, 6 ) );
-		EnchantLook venom = EnchantLooks.of( Venomous.class );
+		EnchantLook venom = EnchantLooks.of( Poison.class );
 		assertEquals( "no blood burst (Splash draws the game's Random)", 0, draws( () -> {
 			proc( venom, a, d, EnchantFx.FINISHER, 0 );
 			EnchantFx.blowEnded( a.ch, d.ch );
@@ -660,7 +660,7 @@ public class EnchantFxTest {
 	@Test
 	public void oneStingABlowTheStrongestAndAnEchoAtThreeTenths(){
 		CharSprite a = rig.rat( at( 5, 6 ) ), d = rig.rat( at( 6, 6 ) );
-		EnchantLook blazing = EnchantLooks.of( Blazing.class ), venom = EnchantLooks.of( Venomous.class );
+		EnchantLook blazing = EnchantLooks.of( Blazing.class ), venom = EnchantLooks.of( Poison.class );
 		proc( blazing, a, d, EnchantFx.MID, 0 );
 		proc( venom, a, d, EnchantFx.STRONG, 0 );
 		rig.frames( 3, true );

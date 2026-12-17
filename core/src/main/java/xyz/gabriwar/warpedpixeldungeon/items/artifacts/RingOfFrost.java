@@ -51,7 +51,7 @@ public class RingOfFrost extends Artifact {
 	{
 		image = ItemSpriteSheet.ARTIFACT_FROST;
 
-		levelCap = 10;
+		levelCap = 100000;
 
 		charge = 0;
 		partialCharge = 0;

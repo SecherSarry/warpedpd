@@ -74,7 +74,6 @@ import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Paralysis;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Poison;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Projecting;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Shocking;
-import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Slashing;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Unstable;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Vampiric;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Surging;
@@ -308,6 +307,16 @@ abstract public class Weapon extends KindOfWeapon {
 		availableUsesToID = bundle.getFloat( AVAILABLE_USES );
 		enchantment = (Enchantment)bundle.get( ENCHANTMENT );
 		enchantment2 = (Enchantment)bundle.get( ENCHANTMENT_2 );
+		//retired enchantment: the shell still loads (so the save parses), then it is dropped,
+		//rather than staying on the weapon as an effect that does nothing
+		if (enchantment instanceof xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Slashing) enchantment = null;
+		if (enchantment2 instanceof xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Slashing) enchantment2 = null;
+		//the same for the twins that shared their names with the live ones (Venomous/Poison,
+		//Eldritch/Horror): retired from every pool, and dropped on load so old weapons come back plain
+		if (enchantment instanceof xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Venomous) enchantment = null;
+		if (enchantment2 instanceof xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Venomous) enchantment2 = null;
+		if (enchantment instanceof xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Eldritch) enchantment = null;
+		if (enchantment2 instanceof xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Eldritch) enchantment2 = null;
 		enchantHardened = bundle.getBoolean( ENCHANT_HARDENED );
 		curseInfusionBonus = bundle.getBoolean( CURSE_INFUSION_BONUS );
 		masteryPotionBonus = bundle.getBoolean( MASTERY_POTION_BONUS );
@@ -708,13 +717,13 @@ abstract public class Weapon extends KindOfWeapon {
 	public static abstract class Enchantment implements Bundlable {
 
 		public static final Class<?>[] common = new Class<?>[]{
-				Blazing.class, Chilling.class, Kinetic.class, Shocking.class, Venomous.class
+				Blazing.class, Chilling.class, Kinetic.class, Shocking.class
 		};
 
 		public static final Class<?>[] uncommon = new Class<?>[]{
-				Blocking.class, Blooming.class, Eldritch.class, Elastic.class,
+				Blocking.class, Blooming.class, Elastic.class,
 				Lucky.class, Projecting.class, Unstable.class, Vorpal.class,
-				Horror.class, Luck.class, Paralysis.class, Poison.class, Slashing.class,
+				Horror.class, Luck.class, Paralysis.class, Poison.class,
 				Surging.class,
 				//Unleashed PD ports
 				Midas.class, Hunting.class, Holy.class};

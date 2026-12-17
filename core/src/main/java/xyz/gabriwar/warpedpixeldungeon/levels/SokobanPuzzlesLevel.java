@@ -36,6 +36,7 @@ import xyz.gabriwar.warpedpixeldungeon.actors.mobs.npcs.SheepSokobanBlack;
 import xyz.gabriwar.warpedpixeldungeon.actors.mobs.npcs.SheepSokobanCorner;
 import xyz.gabriwar.warpedpixeldungeon.actors.mobs.npcs.SheepSokobanSwitch;
 import xyz.gabriwar.warpedpixeldungeon.audio.SpatialSound;
+import xyz.gabriwar.warpedpixeldungeon.items.ArrowBag;
 import xyz.gabriwar.warpedpixeldungeon.items.Egg;
 import xyz.gabriwar.warpedpixeldungeon.items.Gold;
 import xyz.gabriwar.warpedpixeldungeon.items.Heap;
@@ -310,7 +311,7 @@ public class SokobanPuzzlesLevel extends Level {
 			addItemToGen(new Starflower.Seed(), 10, 41 + width() * 2);
 			addItemToGen(new Flytrap.Seed(), 11, 41 + width() * 2);
 			addItemToGen(new Phaseshift.Seed(), 12, 41 + width() * 2);
-			addItemToGen(new Flytrap.Seed(), 13, 41 + width() * 2);
+			addItemToGen(new ArrowBag(), 13, 41 + width() * 2);
 			addItemToGen(new Whistle(), 14, 41 + width() * 2);
 		}
 

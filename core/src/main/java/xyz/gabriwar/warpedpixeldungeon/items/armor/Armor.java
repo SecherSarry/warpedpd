@@ -22,7 +22,6 @@
 package xyz.gabriwar.warpedpixeldungeon.items.armor;
 
 import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Satisfying;
-import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Mirrorimage;
 import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Afterimage;
 import xyz.gabriwar.warpedpixeldungeon.Badges;
 import xyz.gabriwar.warpedpixeldungeon.Challenges;
@@ -212,8 +211,13 @@ public class Armor extends EquipableItem {
 		super.restoreFromBundle(bundle);
 		usesLeftToID = bundle.getInt( USES_LEFT_TO_ID );
 		availableUsesToID = bundle.getInt( AVAILABLE_USES );
-		inscribe((Glyph) bundle.get(GLYPH));
+		//retired glyph: the shell still loads (so the save parses), then it is dropped, rather
+		//than staying on the armour as an inscription that does nothing
+		Glyph g1 = (Glyph) bundle.get(GLYPH);
+		if (g1 instanceof xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Mirrorimage) g1 = null;
+		inscribe(g1);
 		glyph2 = (Glyph) bundle.get(GLYPH_2);
+		if (glyph2 instanceof xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Mirrorimage) glyph2 = null;
 		if (glyph2 != null && (glyph == null || glyph2.getClass() == glyph.getClass())){
 			promoteGlyphSlots();
 		}
@@ -995,13 +999,13 @@ public class Armor extends EquipableItem {
 		
 		public static final Class<?>[] common = new Class<?>[]{
 				Obfuscation.class, Swiftness.class, Viscosity.class, Potential.class,
-				Mirrorimage.class };
+				Mirroring.class };
 
 		public static final Class<?>[] uncommon = new Class<?>[]{
 				Brimstone.class, Stone.class, Entanglement.class,
 				Repulsion.class, Camouflage.class, Flow.class,
 				Bounce.class,
-				Phasing.class, Mirroring.class,
+				Phasing.class,
 				Adaptation.class, Crystal.class,
 				Afterimage.class };
 

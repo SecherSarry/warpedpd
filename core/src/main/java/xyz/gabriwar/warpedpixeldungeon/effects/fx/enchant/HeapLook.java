@@ -42,7 +42,6 @@ import xyz.gabriwar.warpedpixeldungeon.items.rarity.Quality;
 import xyz.gabriwar.warpedpixeldungeon.items.rarity.Rarity;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.Weapon;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Midas;
-import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Venomous;
 import xyz.gabriwar.warpedpixeldungeon.levels.Level;
 import xyz.gabriwar.warpedpixeldungeon.scenes.GameScene;
 import xyz.gabriwar.warpedpixeldungeon.sprites.DiscardedItemSprite;
@@ -237,7 +236,6 @@ public class HeapLook extends Image {
 					int i = oldest();
 					shedAt[i] = now;
 					shedFor[i] = which.motif.life;
-					if (which.of == Venomous.class) wet( which, cx, s.y + s.height(), now );
 				}
 			}
 		}

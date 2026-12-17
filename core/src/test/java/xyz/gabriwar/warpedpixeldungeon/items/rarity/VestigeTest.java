@@ -165,8 +165,8 @@ public class VestigeTest {
 			Quality.roll( armor, Rarity.EXOTIC, ItemType.GAMMA, 0 );
 			assertNull( Quality.vestigeOf( armor ) );
 		}
-		//the 22: the good pools less Kinetic, Crystal, Projecting, Ancient, Unstable, Horror, Poison
-		assertEquals( 22, Quality.vestigePool().size() );
+		//the 19: the good pools less Kinetic, Crystal, Projecting, Ancient, Unstable, Horror, Poison, Slashing, Venomous, Eldritch
+		assertEquals( 19, Quality.vestigePool().size() );
 	}
 
 	@Test

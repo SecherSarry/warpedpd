@@ -44,7 +44,6 @@ import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Brimstone;
 import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Camouflage;
 import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Entanglement;
 import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Flow;
-import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Mirrorimage;
 import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Mirroring;
 import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Obfuscation;
 import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Phasing;
@@ -77,7 +76,6 @@ import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Chilling;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Corrupting;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.CromLuck;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Elastic;
-import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Eldritch;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Grim;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Holy;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Horror;
@@ -96,11 +94,9 @@ import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Parasitic;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Poison;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Projecting;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Shocking;
-import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Slashing;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Surging;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Unstable;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Vampiric;
-import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Venomous;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Vicious;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Vorpal;
 import xyz.gabriwar.warpedpixeldungeon.sprites.ItemSprite;
@@ -121,8 +117,8 @@ import static xyz.gabriwar.warpedpixeldungeon.effects.fx.enchant.Family.*;
  * read freely on any thread.
  *
  * The codes are pinned and append only (EnchantNet sends them; a guest of another build reads the
- * same number): the 37 weapon enchantments 0-36, the 23 glyphs 37-59, the 10 weapon curses 60-69,
- * the 8 armour curses 70-77, each list in the art spec's order. A new enchantment takes the next
+ * same number): the 34 weapon enchantments 0-33, the 22 glyphs 34-55, the 10 weapon curses 56-65,
+ * the 8 armour curses 66-73, each list in the art spec's order. A new enchantment takes the next
  * free code at the end; nobody renumbers. An area tuning its families' rows changes their
  * colours, motifs, profiles and sounds only.
  *
@@ -134,9 +130,9 @@ public final class EnchantLooks {
 	private EnchantLooks(){}
 
 	/** How many rows: every code below this has one. */
-	public static final int COUNT = 78;
+	public static final int COUNT = 74;
 	/** Where each list starts. */
-	public static final int ENCHANTMENTS = 0, GLYPHS = 37, WEAPON_CURSES = 60, ARMOR_CURSES = 70;
+	public static final int ENCHANTMENTS = 0, GLYPHS = 34, WEAPON_CURSES = 56, ARMOR_CURSES = 66;
 
 	private static final EnchantLook[] BY_CODE = new EnchantLook[COUNT];
 	private static final HashMap<Class<?>, EnchantLook> BY_CLASS = new HashMap<>();
@@ -182,102 +178,98 @@ public final class EnchantLooks {
 				.rune( FxFrames.SNOWFLAKE_5[0] ).add();
 		row( 2, Shocking.class, STORM, Element.ELECTRIC, 0xFFFFFF ).motif( Motif.CRACKLE, Profile.FLICKER ).sound( Assets.Sounds.LIGHTNING, 0.35f, 1f ).own().add();
 		row( 3, Kinetic.class, FORCE, Element.METAL, 0xD8B040 ).motif( Motif.THROB, Profile.PULSE ).sound( Assets.Sounds.HIT_STRONG, 0.4f, 0.7f ).add();
-		row( 4, Venomous.class, VENOM, Element.POISON, 0x6CCC3C ).motif( Motif.DRIP, Profile.BREATH ).sound( Assets.Sounds.GAS, 0.3f, 1.6f ).add();
-		row( 5, Blocking.class, WARD, Element.ARCANE, 0x4A7AFF ).motif( Motif.ORBIT, Profile.STEADY ).sound( Assets.Sounds.HIT_PARRY, 0.35f, 1.5f ).add();
-		row( 6, Blooming.class, VERDANT, Element.NATURE, 0x008800 ).motif( Motif.SPROUT, Profile.BREATH ).sound( Assets.Sounds.PLANT, 0.4f, 1.2f ).add();
-		row( 7, Elastic.class, FORCE, Element.LIFE, 0xFF00FF ).motif( Motif.THROB, Profile.PULSE ).sound( Assets.Sounds.HIT_PARRY, 0.25f, 0.6f ).add();
-		row( 8, Eldritch.class, DREAD, Element.SHADOW, 0x222222 ).rim( 0xA070E0 ).eye( 0xFF4060 ).motif( Motif.SEEP, Profile.INVERT ).sound( Assets.Sounds.GHOST, 0.4f, 0.6f ).add();
-		row( 9, Lucky.class, FORTUNE, Element.GOLD, 0x00FF00 ).motif( Motif.ORBIT, Profile.SHIMMER ).sound( Assets.Sounds.DEWDROP, 0.4f, 1.6f )
+		row( 4, Blocking.class, WARD, Element.ARCANE, 0x4A7AFF ).motif( Motif.ORBIT, Profile.STEADY ).sound( Assets.Sounds.HIT_PARRY, 0.35f, 1.5f ).add();
+		row( 5, Blooming.class, VERDANT, Element.NATURE, 0x008800 ).motif( Motif.SPROUT, Profile.BREATH ).sound( Assets.Sounds.PLANT, 0.4f, 1.2f ).add();
+		row( 6, Elastic.class, FORCE, Element.LIFE, 0xFF00FF ).motif( Motif.THROB, Profile.PULSE ).sound( Assets.Sounds.HIT_PARRY, 0.25f, 0.6f ).add();
+		row( 7, Lucky.class, FORTUNE, Element.GOLD, 0x00FF00 ).motif( Motif.ORBIT, Profile.SHIMMER ).sound( Assets.Sounds.DEWDROP, 0.4f, 1.6f )
 				.rune( FxFrames.CLOVER_5 ).add();
-		row( 10, Projecting.class, MIRAGE, Element.ARCANE, 0x8844CC ).motif( Motif.GHOST, Profile.STEADY ).sound( Assets.Sounds.MELD, 0.25f, 1.4f ).add();
-		row( 11, Unstable.class, FORTUNE, Element.PRISM, 0x999999 ).motif( Motif.CYCLE, Profile.CYCLE ).sound( Assets.Sounds.ZAP, 0.3f, 1.6f )
+		row( 8, Projecting.class, MIRAGE, Element.ARCANE, 0x8844CC ).motif( Motif.GHOST, Profile.STEADY ).sound( Assets.Sounds.MELD, 0.25f, 1.4f ).add();
+		row( 9, Unstable.class, FORTUNE, Element.PRISM, 0x999999 ).motif( Motif.CYCLE, Profile.CYCLE ).sound( Assets.Sounds.ZAP, 0.3f, 1.6f )
 				.cycle( 0xFF4400, 0x00FFFF, 0xFFFFFF, 0xD8B040, 0x6CCC3C, 0x4A7AFF, 0x008800, 0xFF00FF, 0xA070E0, 0x00FF00, 0x8844CC, 0xAA6666, 0x9A5AD0, 0xD01818 ).add();
-		row( 12, Vorpal.class, CUT, Element.BLOOD, 0xAA6666 ).motif( Motif.DRIP, Profile.SHIMMER ).sound( Assets.Sounds.HIT_SLASH, 0.3f, 0.85f ).add();
-		row( 13, Corrupting.class, DREAD, Element.SHADOW, 0x440066 ).rim( 0x9A5AD0 ).motif( Motif.SEEP, Profile.INVERT ).sound( Assets.Sounds.GHOST, 0.45f, 0.6f ).add();
-		row( 14, xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Crystal.class, WARD, Element.STEEL, 0x0088FF )
+		row( 10, Vorpal.class, CUT, Element.BLOOD, 0xAA6666 ).motif( Motif.DRIP, Profile.SHIMMER ).sound( Assets.Sounds.HIT_SLASH, 0.3f, 0.85f ).add();
+		row( 11, Corrupting.class, DREAD, Element.SHADOW, 0x440066 ).rim( 0x9A5AD0 ).motif( Motif.SEEP, Profile.INVERT ).sound( Assets.Sounds.GHOST, 0.45f, 0.6f ).add();
+		row( 12, xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Crystal.class, WARD, Element.STEEL, 0x0088FF )
 				.motif( Motif.GLINT, Profile.SHIMMER ).sound( Assets.Sounds.SHATTER, 0.3f, 1.4f ).own().rune( FxFrames.SHARD_GLASS[0] ).add();
-		row( 15, Grim.class, REAPER, Element.DEATH, 0x111133 ).rim( 0xA070E0 ).motif( Motif.SEEP, Profile.INVERT ).sound( Assets.Sounds.BONES, 0.6f, 0.8f ).add();
-		row( 16, Vampiric.class, DRAIN, Element.BLOOD, 0x660022 ).rim( 0xD01818 ).motif( Motif.SIP, Profile.HEARTBEAT ).sound( Assets.Sounds.DRINK, 0.4f, 0.85f ).add();
-		row( 17, Paralysis.class, STORM, Element.METAL, 0xCCAA44 ).motif( Motif.THROB, Profile.STEADY ).sound( Assets.Sounds.ZAP, 0.4f, 0.6f ).add();
-		row( 18, Surging.class, STORM, Element.METAL, 0xFFCC00 ).motif( Motif.ORBIT, Profile.FLICKER ).sound( Assets.Sounds.CHARGEUP, 0.3f, 0.9f ).add();
-		row( 19, Parasitic.class, VERDANT, Element.NATURE, 0x88CC44 ).motif( Motif.SPROUT, Profile.BREATH ).sound( Assets.Sounds.PLANT, 0.35f, 0.7f )
+		row( 13, Grim.class, REAPER, Element.DEATH, 0x111133 ).rim( 0xA070E0 ).motif( Motif.SEEP, Profile.INVERT ).sound( Assets.Sounds.BONES, 0.6f, 0.8f ).add();
+		row( 14, Vampiric.class, DRAIN, Element.BLOOD, 0x660022 ).rim( 0xD01818 ).motif( Motif.SIP, Profile.HEARTBEAT ).sound( Assets.Sounds.DRINK, 0.4f, 0.85f ).add();
+		row( 15, Paralysis.class, STORM, Element.METAL, 0xCCAA44 ).motif( Motif.THROB, Profile.STEADY ).sound( Assets.Sounds.ZAP, 0.4f, 0.6f ).add();
+		row( 16, Surging.class, STORM, Element.METAL, 0xFFCC00 ).motif( Motif.ORBIT, Profile.FLICKER ).sound( Assets.Sounds.CHARGEUP, 0.3f, 0.9f ).add();
+		row( 17, Parasitic.class, VERDANT, Element.NATURE, 0x88CC44 ).motif( Motif.SPROUT, Profile.BREATH ).sound( Assets.Sounds.PLANT, 0.35f, 0.7f )
 				.rune( FxFrames.SEED ).add();
-		row( 20, Horror.class, DREAD, Element.SHADOW, 0x6A4A8A ).rim( 0x9A5AD0 ).motif( Motif.SEEP, Profile.INVERT ).sound( Assets.Sounds.GHOST, 0.35f, 0.55f ).add();
-		row( 21, Hunting.class, CUT, Element.BLOOD, 0xFF3333 ).motif( Motif.GLINT, Profile.SHIMMER ).sound( Assets.Sounds.HIT_STAB, 0.3f, 0.8f ).add();
-		row( 22, Midas.class, FORTUNE, Element.GOLD, 0xFFD700 ).motif( Motif.ORBIT, Profile.SHIMMER ).sound( Assets.Sounds.GOLD, 0.3f, 1f ).own()
+		row( 18, Horror.class, DREAD, Element.SHADOW, 0x6A4A8A ).rim( 0x9A5AD0 ).motif( Motif.SEEP, Profile.INVERT ).sound( Assets.Sounds.GHOST, 0.35f, 0.55f ).add();
+		row( 19, Hunting.class, CUT, Element.BLOOD, 0xFF3333 ).motif( Motif.GLINT, Profile.SHIMMER ).sound( Assets.Sounds.HIT_STAB, 0.3f, 0.8f ).add();
+		row( 20, Midas.class, FORTUNE, Element.GOLD, 0xFFD700 ).motif( Motif.ORBIT, Profile.SHIMMER ).sound( Assets.Sounds.GOLD, 0.3f, 1f ).own()
 				.rune( FxFrames.COIN_6[0] ).add();
-		row( 23, Holy.class, RADIANCE, Element.HOLY, 0xFFE9A8 ).motif( Motif.RISE, Profile.SHIMMER ).sound( Assets.Sounds.HIT_MAGIC, 0.4f, 1.3f ).add();
-		row( 24, Vicious.class, CUT, Element.BLOOD, 0x991111 ).motif( Motif.DRIP, Profile.FLICKER ).sound( Assets.Sounds.HIT_SLASH, 0.3f, 0.75f ).add();
-		row( 25, Ancient.class, FORCE, Element.EARTH, 0xA08850 ).motif( Motif.FALL, Profile.BREATH ).sound( Assets.Sounds.ROCKS_LIGHT, 0.35f, 1f )
+		row( 21, Holy.class, RADIANCE, Element.HOLY, 0xFFE9A8 ).motif( Motif.RISE, Profile.SHIMMER ).sound( Assets.Sounds.HIT_MAGIC, 0.4f, 1.3f ).add();
+		row( 22, Vicious.class, CUT, Element.BLOOD, 0x991111 ).motif( Motif.DRIP, Profile.FLICKER ).sound( Assets.Sounds.HIT_SLASH, 0.3f, 0.75f ).add();
+		row( 23, Ancient.class, FORCE, Element.EARTH, 0xA08850 ).motif( Motif.FALL, Profile.BREATH ).sound( Assets.Sounds.ROCKS_LIGHT, 0.35f, 1f )
 				.rune( FxFrames.RUNE_3[2] ).add();
-		row( 26, Luck.class, FORTUNE, Element.PRISM, 0x33CC66 ).motif( Motif.ORBIT, Profile.SHIMMER ).sound( Assets.Sounds.DEWDROP, 0.3f, 1.5f ).add();
-		row( 27, Slashing.class, CUT, Element.STEEL, 0xAAFF00 ).motif( Motif.GLINT, Profile.SHIMMER ).sound( Assets.Sounds.HIT_SLASH, 0.3f, 1.3f ).add();
-		row( 28, CromLuck.class, FORTUNE, Element.GOLD, 0x800000 ).rim( 0xFFD860 ).motif( Motif.ORBIT, Profile.SHIMMER ).sound( Assets.Sounds.GOLD, 0.2f, 1.6f )
+		row( 24, Luck.class, FORTUNE, Element.PRISM, 0x33CC66 ).motif( Motif.ORBIT, Profile.SHIMMER ).sound( Assets.Sounds.DEWDROP, 0.3f, 1.5f ).add();
+		row( 25, CromLuck.class, FORTUNE, Element.GOLD, 0x800000 ).rim( 0xFFD860 ).motif( Motif.ORBIT, Profile.SHIMMER ).sound( Assets.Sounds.GOLD, 0.2f, 1.6f )
 				.rune( FxFrames.COIN_6[0] ).add();
-		row( 29, AresLeech.class, DRAIN, Element.BLOOD, 0x660066 ).rim( 0xFF6080 ).motif( Motif.SIP, Profile.HEARTBEAT ).sound( Assets.Sounds.DRINK, 0.5f, 0.7f ).add();
-		row( 30, BuzzSaw.class, CUT, Element.STEEL, 0xBB3300 ).motif( Motif.ORBIT, Profile.STEADY ).sound( Assets.Sounds.SAW, 0.45f, 1f ).add();
-		row( 31, JupitersHorror.class, DREAD, Element.SHADOW, 0x554488 ).rim( 0xC8B0FF ).motif( Motif.SEEP, Profile.INVERT ).sound( Assets.Sounds.GHOST, 0.35f, 0.65f ).add();
-		row( 32, LokisPoison.class, VENOM, Element.POISON, 0x7700CC ).rim( 0xF0507A ).motif( Motif.SEEP, Profile.BREATH ).sound( Assets.Sounds.GAS, 0.4f, 0.8f ).add();
-		row( 33, NeptuneShock.class, STORM, Element.ELECTRIC, 0x0044FF ).motif( Motif.CRACKLE, Profile.FLICKER ).sound( Assets.Sounds.LIGHTNING, 0.35f, 1f ).own().add();
-		row( 34, Nomnom.class, HEART, Element.LIFE, 0xCC2266 ).motif( Motif.RISE, Profile.HEARTBEAT ).sound( Assets.Sounds.EAT, 0.5f, 1f ).add();
-		row( 35, Osmose.class, DRAIN, Element.SACRIFICIAL, 0x2244CC ).motif( Motif.SIP, Profile.BREATH ).sound( Assets.Sounds.HIT_MAGIC, 0.3f, 1.5f ).add();
-		row( 36, Poison.class, VENOM, Element.POISON, 0x4400AA ).rim( 0x9A5AD0 ).motif( Motif.BUBBLE, Profile.BREATH ).sound( Assets.Sounds.GAS, 0.25f, 1.2f ).add();
+		row( 26, AresLeech.class, DRAIN, Element.BLOOD, 0x660066 ).rim( 0xFF6080 ).motif( Motif.SIP, Profile.HEARTBEAT ).sound( Assets.Sounds.DRINK, 0.5f, 0.7f ).add();
+		row( 27, BuzzSaw.class, CUT, Element.STEEL, 0xBB3300 ).motif( Motif.ORBIT, Profile.STEADY ).sound( Assets.Sounds.SAW, 0.45f, 1f ).add();
+		row( 28, JupitersHorror.class, DREAD, Element.SHADOW, 0x554488 ).rim( 0xC8B0FF ).motif( Motif.SEEP, Profile.INVERT ).sound( Assets.Sounds.GHOST, 0.35f, 0.65f ).add();
+		row( 29, LokisPoison.class, VENOM, Element.POISON, 0x7700CC ).rim( 0xF0507A ).motif( Motif.SEEP, Profile.BREATH ).sound( Assets.Sounds.GAS, 0.4f, 0.8f ).add();
+		row( 30, NeptuneShock.class, STORM, Element.ELECTRIC, 0x0044FF ).motif( Motif.CRACKLE, Profile.FLICKER ).sound( Assets.Sounds.LIGHTNING, 0.35f, 1f ).own().add();
+		row( 31, Nomnom.class, HEART, Element.LIFE, 0xCC2266 ).motif( Motif.RISE, Profile.HEARTBEAT ).sound( Assets.Sounds.EAT, 0.5f, 1f ).add();
+		row( 32, Osmose.class, DRAIN, Element.SACRIFICIAL, 0x2244CC ).motif( Motif.SIP, Profile.BREATH ).sound( Assets.Sounds.HIT_MAGIC, 0.3f, 1.5f ).add();
+		row( 33, Poison.class, VENOM, Element.POISON, 0x4400AA ).rim( 0x9A5AD0 ).motif( Motif.BUBBLE, Profile.BREATH ).sound( Assets.Sounds.GAS, 0.25f, 1.2f ).add();
 	}
 
 	private static void glyphs(){
-		row( 37, Adaptation.class, VERDANT, Element.NATURE, 0x006633 ).motif( Motif.CYCLE, Profile.BREATH ).sound( Assets.Sounds.GRASS, 0.25f, 1f )
+		row( 34, Adaptation.class, VERDANT, Element.NATURE, 0x006633 ).motif( Motif.CYCLE, Profile.BREATH ).sound( Assets.Sounds.GRASS, 0.25f, 1f )
 				.cycle( 0x44AA44, 0x3399CC, 0x228822, 0xFF8418, 0x9A5AD0 ).glyph().add();
-		row( 38, Affection.class, HEART, Element.LIFE, 0xFF4488 ).motif( Motif.RISE, Profile.HEARTBEAT ).sound( Assets.Sounds.CHARMS, 0.3f, 1f ).glyph().add();
-		row( 39, AntiMagic.class, WARD, Element.ARCANE, 0x88EEFF ).motif( Motif.ORBIT, Profile.STEADY ).sound( Assets.Sounds.BEACON, 0.2f, 0.8f ).glyph().add();
-		row( 40, Afterimage.class, MIRAGE, Element.STEEL, 0xA0A8C8 ).motif( Motif.GHOST, Profile.STEADY ).sound( Assets.Sounds.MELD, 0.25f, 1.5f ).glyph().add();
-		row( 41, Bounce.class, FORCE, Element.HALOMETHANE, 0x44AAFF ).motif( Motif.THROB, Profile.PULSE ).sound( Assets.Sounds.HIT_PARRY, 0.25f, 1.3f ).glyph().add();
-		row( 42, Brimstone.class, EMBER, Element.FIRE, 0xFFAA22 ).motif( Motif.RISE, Profile.SMOULDER ).sound( Assets.Sounds.BURNING, 0.2f, 0.7f ).glyph().add();
-		row( 43, Camouflage.class, VERDANT, Element.NATURE, 0x448822 ).motif( Motif.SPROUT, Profile.BREATH ).sound( Assets.Sounds.MELD, 0.3f, 1f ).own().glyph().add();
-		row( 44, xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Crystal.class, WARD, Element.FROST, 0xDDEEFF )
+		row( 35, Affection.class, HEART, Element.LIFE, 0xFF4488 ).motif( Motif.RISE, Profile.HEARTBEAT ).sound( Assets.Sounds.CHARMS, 0.3f, 1f ).glyph().add();
+		row( 36, AntiMagic.class, WARD, Element.ARCANE, 0x88EEFF ).motif( Motif.ORBIT, Profile.STEADY ).sound( Assets.Sounds.BEACON, 0.2f, 0.8f ).glyph().add();
+		row( 37, Afterimage.class, MIRAGE, Element.STEEL, 0xA0A8C8 ).motif( Motif.GHOST, Profile.STEADY ).sound( Assets.Sounds.MELD, 0.25f, 1.5f ).glyph().add();
+		row( 38, Bounce.class, FORCE, Element.HALOMETHANE, 0x44AAFF ).motif( Motif.THROB, Profile.PULSE ).sound( Assets.Sounds.HIT_PARRY, 0.25f, 1.3f ).glyph().add();
+		row( 39, Brimstone.class, EMBER, Element.FIRE, 0xFFAA22 ).motif( Motif.RISE, Profile.SMOULDER ).sound( Assets.Sounds.BURNING, 0.2f, 0.7f ).glyph().add();
+		row( 40, Camouflage.class, VERDANT, Element.NATURE, 0x448822 ).motif( Motif.SPROUT, Profile.BREATH ).sound( Assets.Sounds.MELD, 0.3f, 1f ).own().glyph().add();
+		row( 41, xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Crystal.class, WARD, Element.FROST, 0xDDEEFF )
 				.motif( Motif.GLINT, Profile.SHIMMER ).sound( Assets.Sounds.SHATTER, 0.2f, 1.8f ).rune( FxFrames.SHARD_GLASS[0] ).glyph().add();
-		row( 45, Entanglement.class, VERDANT, Element.EARTH, 0x663300 ).motif( Motif.FALL, Profile.BREATH ).sound( Assets.Sounds.PLANT, 0.3f, 0.7f )
+		row( 42, Entanglement.class, VERDANT, Element.EARTH, 0x663300 ).motif( Motif.FALL, Profile.BREATH ).sound( Assets.Sounds.PLANT, 0.3f, 0.7f )
 				.rune( FxFrames.BARK[0] ).glyph().add();
-		row( 46, Flow.class, MIRAGE, Element.HALOMETHANE, 0x3399CC ).motif( Motif.DRIP, Profile.BREATH ).glyph().add();
-		row( 47, Mirrorimage.class, MIRAGE, Element.GOLD, 0xE0AD2F ).motif( Motif.GHOST, Profile.STEADY ).sound( Assets.Sounds.TELEPORT, 0.3f, 1f ).own().glyph().add();
-		row( 48, Mirroring.class, MIRAGE, Element.STEEL, 0xCCAA88 ).motif( Motif.GHOST, Profile.STEADY ).glyph().add();
-		row( 49, Obfuscation.class, DREAD, Element.SMOKE, 0x5E5850 ).rim( 0x8A847C ).motif( Motif.SEEP, Profile.BREATH ).glyph().add();
-		row( 50, Phasing.class, MIRAGE, Element.HALOMETHANE, 0x66AAFF ).motif( Motif.GHOST, Profile.FLICKER ).sound( Assets.Sounds.TELEPORT, 0.3f, 1f ).own().glyph().add();
-		row( 51, Potential.class, STORM, Element.ELECTRIC, 0xDDAAFF ).motif( Motif.CRACKLE, Profile.FLICKER ).sound( Assets.Sounds.ZAP, 0.2f, 1.5f ).glyph().add();
-		row( 52, Purity.class, RADIANCE, Element.HOLY, 0xFFFFCC ).motif( Motif.RISE, Profile.SHIMMER ).sound( Assets.Sounds.BEACON, 0.25f, 1.4f ).glyph().add();
-		row( 53, Repulsion.class, FORCE, Element.STEEL, 0xCCCCFF ).motif( Motif.THROB, Profile.PULSE ).sound( Assets.Sounds.BLAST, 0.25f, 1.5f ).glyph().add();
-		row( 54, Satisfying.class, RADIANCE, Element.HOLY, 0xFFE0A0 ).motif( Motif.ORBIT, Profile.BREATH ).sound( Assets.Sounds.EAT, 0.25f, 1.3f ).glyph().add();
-		row( 55, Siphoning.class, DRAIN, Element.BLOOD, 0x550033 ).rim( 0xFF6080 ).motif( Motif.SIP, Profile.HEARTBEAT ).sound( Assets.Sounds.DRINK, 0.35f, 0.8f ).glyph().add();
-		row( 56, Stone.class, FORCE, Element.EARTH, 0x776655 ).motif( Motif.FALL, Profile.BREATH ).sound( Assets.Sounds.ROCKS_LIGHT, 0.25f, 1f ).glyph().add();
-		row( 57, Swiftness.class, MIRAGE, Element.HEAL, 0x66FFCC ).motif( Motif.GLINT, Profile.SHIMMER ).glyph().add();
-		row( 58, Thorns.class, CUT, Element.NATURE, 0x557711 ).rim( 0xD01818 ).motif( Motif.SPROUT, Profile.BREATH ).sound( Assets.Sounds.HIT_STAB, 0.3f, 1.4f )
+		row( 43, Flow.class, MIRAGE, Element.HALOMETHANE, 0x3399CC ).motif( Motif.DRIP, Profile.BREATH ).glyph().add();
+		row( 44, Mirroring.class, MIRAGE, Element.STEEL, 0xCCAA88 ).motif( Motif.GHOST, Profile.STEADY ).glyph().add();
+		row( 45, Obfuscation.class, DREAD, Element.SMOKE, 0x5E5850 ).rim( 0x8A847C ).motif( Motif.SEEP, Profile.BREATH ).glyph().add();
+		row( 46, Phasing.class, MIRAGE, Element.HALOMETHANE, 0x66AAFF ).motif( Motif.GHOST, Profile.FLICKER ).sound( Assets.Sounds.TELEPORT, 0.3f, 1f ).own().glyph().add();
+		row( 47, Potential.class, STORM, Element.ELECTRIC, 0xDDAAFF ).motif( Motif.CRACKLE, Profile.FLICKER ).sound( Assets.Sounds.ZAP, 0.2f, 1.5f ).glyph().add();
+		row( 48, Purity.class, RADIANCE, Element.HOLY, 0xFFFFCC ).motif( Motif.RISE, Profile.SHIMMER ).sound( Assets.Sounds.BEACON, 0.25f, 1.4f ).glyph().add();
+		row( 49, Repulsion.class, FORCE, Element.STEEL, 0xCCCCFF ).motif( Motif.THROB, Profile.PULSE ).sound( Assets.Sounds.BLAST, 0.25f, 1.5f ).glyph().add();
+		row( 50, Satisfying.class, RADIANCE, Element.HOLY, 0xFFE0A0 ).motif( Motif.ORBIT, Profile.BREATH ).sound( Assets.Sounds.EAT, 0.25f, 1.3f ).glyph().add();
+		row( 51, Siphoning.class, DRAIN, Element.BLOOD, 0x550033 ).rim( 0xFF6080 ).motif( Motif.SIP, Profile.HEARTBEAT ).sound( Assets.Sounds.DRINK, 0.35f, 0.8f ).glyph().add();
+		row( 52, Stone.class, FORCE, Element.EARTH, 0x776655 ).motif( Motif.FALL, Profile.BREATH ).sound( Assets.Sounds.ROCKS_LIGHT, 0.25f, 1f ).glyph().add();
+		row( 53, Swiftness.class, MIRAGE, Element.HEAL, 0x66FFCC ).motif( Motif.GLINT, Profile.SHIMMER ).glyph().add();
+		row( 54, Thorns.class, CUT, Element.NATURE, 0x557711 ).rim( 0xD01818 ).motif( Motif.SPROUT, Profile.BREATH ).sound( Assets.Sounds.HIT_STAB, 0.3f, 1.4f )
 				.rune( FxFrames.BLADE_4 ).glyph().add();
-		row( 59, Viscosity.class, VENOM, Element.ACID, 0x99AA33 ).motif( Motif.DRIP, Profile.BREATH ).sound( Assets.Sounds.WATER, 0.2f, 0.5f ).glyph().add();
+		row( 55, Viscosity.class, VENOM, Element.ACID, 0x99AA33 ).motif( Motif.DRIP, Profile.BREATH ).sound( Assets.Sounds.WATER, 0.2f, 0.5f ).glyph().add();
 	}
 
 	private static void weaponCurses(){
-		row( 60, Annoying.class, FORCE, Element.STEEL, 0x000000 ).motif( Motif.SEEP, Profile.CURSE ).curse().sound( Assets.Sounds.MIMIC, 0.3f, 1f ).own().add();
-		row( 61, Dazzling.class, RADIANCE, Element.HOLY, 0x000000 ).motif( Motif.GLINT, Profile.CURSE ).curse().sound( Assets.Sounds.BLAST, 0.3f, 1f ).own().add();
-		row( 62, Displacing.class, MIRAGE, Element.SHADOW, 0x000000 ).motif( Motif.GHOST, Profile.CURSE ).curse().sound( Assets.Sounds.TELEPORT, 0.3f, 0.7f ).add();
-		row( 63, Explosive.class, EMBER, Element.HELL, 0x000000 ).motif( Motif.RISE, Profile.PULSE ).curse().sound( Assets.Sounds.BLAST, 0.3f, 1f ).own().add();
-		row( 64, Friendly.class, HEART, Element.LIFE, 0x000000 ).motif( Motif.RISE, Profile.CURSE ).curse().sound( Assets.Sounds.CHARMS, 0.25f, 0.8f ).add();
-		row( 65, Polarized.class, STORM, Element.ELECTRIC, 0x000000 ).motif( Motif.CYCLE, Profile.CURSE ).curse().sound( Assets.Sounds.ZAP, 0.2f, 1.3f )
+		row( 56, Annoying.class, FORCE, Element.STEEL, 0x000000 ).motif( Motif.SEEP, Profile.CURSE ).curse().sound( Assets.Sounds.MIMIC, 0.3f, 1f ).own().add();
+		row( 57, Dazzling.class, RADIANCE, Element.HOLY, 0x000000 ).motif( Motif.GLINT, Profile.CURSE ).curse().sound( Assets.Sounds.BLAST, 0.3f, 1f ).own().add();
+		row( 58, Displacing.class, MIRAGE, Element.SHADOW, 0x000000 ).motif( Motif.GHOST, Profile.CURSE ).curse().sound( Assets.Sounds.TELEPORT, 0.3f, 0.7f ).add();
+		row( 59, Explosive.class, EMBER, Element.HELL, 0x000000 ).motif( Motif.RISE, Profile.PULSE ).curse().sound( Assets.Sounds.BLAST, 0.3f, 1f ).own().add();
+		row( 60, Friendly.class, HEART, Element.LIFE, 0x000000 ).motif( Motif.RISE, Profile.CURSE ).curse().sound( Assets.Sounds.CHARMS, 0.25f, 0.8f ).add();
+		row( 61, Polarized.class, STORM, Element.ELECTRIC, 0x000000 ).motif( Motif.CYCLE, Profile.CURSE ).curse().sound( Assets.Sounds.ZAP, 0.2f, 1.3f )
 				.cycle( 0xFF4040, 0x4060FF ).add();
-		row( 66, Pressurized.class, FORCE, Element.STEAM, 0x000000 ).motif( Motif.SEEP, Profile.CURSE ).curse().sound( Assets.Sounds.GAS, 0.3f, 1f ).own().add();
-		row( 67, Sacrificial.class, DRAIN, Element.SACRIFICIAL, 0x000000 ).motif( Motif.SIP, Profile.CURSE ).curse().sound( Assets.Sounds.DRINK, 0.3f, 0.5f ).add();
-		row( 68, Wayward.class, MIRAGE, Element.SMOKE, 0x000000 ).motif( Motif.GHOST, Profile.CURSE ).curse().sound( Assets.Sounds.DEBUFF, 0.3f, 1f ).add();
-		row( 69, Wondrous.class, FORTUNE, Element.PRISM, 0x000000 ).motif( Motif.CYCLE, Profile.CURSE ).curse().sound( Assets.Sounds.ZAP, 0.3f, 0.7f )
+		row( 62, Pressurized.class, FORCE, Element.STEAM, 0x000000 ).motif( Motif.SEEP, Profile.CURSE ).curse().sound( Assets.Sounds.GAS, 0.3f, 1f ).own().add();
+		row( 63, Sacrificial.class, DRAIN, Element.SACRIFICIAL, 0x000000 ).motif( Motif.SIP, Profile.CURSE ).curse().sound( Assets.Sounds.DRINK, 0.3f, 0.5f ).add();
+		row( 64, Wayward.class, MIRAGE, Element.SMOKE, 0x000000 ).motif( Motif.GHOST, Profile.CURSE ).curse().sound( Assets.Sounds.DEBUFF, 0.3f, 1f ).add();
+		row( 65, Wondrous.class, FORTUNE, Element.PRISM, 0x000000 ).motif( Motif.CYCLE, Profile.CURSE ).curse().sound( Assets.Sounds.ZAP, 0.3f, 0.7f )
 				.cycle( 0xFF5A5A, 0xFFE860, 0x50C8FF, 0xB070F0 ).add();
 	}
 
 	private static void armorCurses(){
-		row( 70, AntiEntropy.class, RIME, Element.FROST, 0x000000 ).motif( Motif.FALL, Profile.CURSE ).curse().glyph().sound( Assets.Sounds.CURSED, 0.35f, 1f ).add();
-		row( 71, Bulk.class, FORCE, Element.EARTH, 0x000000 ).motif( Motif.THROB, Profile.CURSE ).curse().glyph().sound( Assets.Sounds.CURSED, 0.35f, 1f ).add();
-		row( 72, Corrosion.class, VENOM, Element.ACID, 0x000000 ).motif( Motif.DRIP, Profile.CURSE ).curse().glyph().sound( Assets.Sounds.CURSED, 0.35f, 1f ).add();
-		row( 73, Displacement.class, MIRAGE, Element.SHADOW, 0x000000 ).motif( Motif.GHOST, Profile.CURSE ).curse().glyph().sound( Assets.Sounds.CURSED, 0.35f, 1f ).add();
-		row( 74, Metabolism.class, DRAIN, Element.HEAL, 0x000000 ).motif( Motif.SIP, Profile.CURSE ).curse().glyph().sound( Assets.Sounds.CURSED, 0.35f, 1f ).add();
-		row( 75, Multiplicity.class, MIRAGE, Element.VOID, 0x000000 ).motif( Motif.GHOST, Profile.CURSE ).curse().glyph().sound( Assets.Sounds.CURSED, 0.35f, 1f ).add();
-		row( 76, Overgrowth.class, VERDANT, Element.NATURE, 0x000000 ).motif( Motif.SPROUT, Profile.CURSE ).curse().glyph().sound( Assets.Sounds.CURSED, 0.35f, 1f ).add();
-		row( 77, Stench.class, VENOM, Element.POISON, 0x000000 ).motif( Motif.SEEP, Profile.CURSE ).curse().glyph().sound( Assets.Sounds.CURSED, 0.35f, 1f ).add();
+		row( 66, AntiEntropy.class, RIME, Element.FROST, 0x000000 ).motif( Motif.FALL, Profile.CURSE ).curse().glyph().sound( Assets.Sounds.CURSED, 0.35f, 1f ).add();
+		row( 67, Bulk.class, FORCE, Element.EARTH, 0x000000 ).motif( Motif.THROB, Profile.CURSE ).curse().glyph().sound( Assets.Sounds.CURSED, 0.35f, 1f ).add();
+		row( 68, Corrosion.class, VENOM, Element.ACID, 0x000000 ).motif( Motif.DRIP, Profile.CURSE ).curse().glyph().sound( Assets.Sounds.CURSED, 0.35f, 1f ).add();
+		row( 69, Displacement.class, MIRAGE, Element.SHADOW, 0x000000 ).motif( Motif.GHOST, Profile.CURSE ).curse().glyph().sound( Assets.Sounds.CURSED, 0.35f, 1f ).add();
+		row( 70, Metabolism.class, DRAIN, Element.HEAL, 0x000000 ).motif( Motif.SIP, Profile.CURSE ).curse().glyph().sound( Assets.Sounds.CURSED, 0.35f, 1f ).add();
+		row( 71, Multiplicity.class, MIRAGE, Element.VOID, 0x000000 ).motif( Motif.GHOST, Profile.CURSE ).curse().glyph().sound( Assets.Sounds.CURSED, 0.35f, 1f ).add();
+		row( 72, Overgrowth.class, VERDANT, Element.NATURE, 0x000000 ).motif( Motif.SPROUT, Profile.CURSE ).curse().glyph().sound( Assets.Sounds.CURSED, 0.35f, 1f ).add();
+		row( 73, Stench.class, VENOM, Element.POISON, 0x000000 ).motif( Motif.SEEP, Profile.CURSE ).curse().glyph().sound( Assets.Sounds.CURSED, 0.35f, 1f ).add();
 	}
 
 	// ------------------------------------------------------------------ building

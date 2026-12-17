@@ -69,7 +69,6 @@ import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Parasitic;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Poison;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Shocking;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Surging;
-import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Venomous;
 import xyz.gabriwar.warpedpixeldungeon.sprites.CharSprite;
 import xyz.gabriwar.warpedpixeldungeon.utils.GLog;
 
@@ -112,7 +111,6 @@ public final class ElementExhibits {
 				new Shown( "Chilling: frost clinging, rime crawling on", Chilling.class, () -> ElementRows.chilling( 4f ) ),
 				new Shown( "Shocking: the impact, an etch, a pool of its light", Shocking.class, () -> ElementRows.shock( 0, -1 ) ),
 				new Shown( "Kinetic: the stored force let go", Kinetic.class, () -> ElementRows.kinetic( 0.6f ) ),
-				new Shown( "Venomous: the venom's mark over the head", Venomous.class, ElementRows::venomous ),
 				new Shown( "Blocking: a ward on the wielder", Blocking.class, ElementRows::blocking ),
 				new Shown( "Blooming: grass shooting up round the foe", Blooming.class, null ),
 				new Shown( "Elastic: the launch ring", Elastic.class, ElementRows::elastic ),

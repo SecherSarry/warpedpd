@@ -44,7 +44,6 @@ import xyz.gabriwar.warpedpixeldungeon.items.armor.curses.Multiplicity;
 import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Affection;
 import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Afterimage;
 import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Flow;
-import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Mirrorimage;
 import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Mirroring;
 import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Phasing;
 import xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs.Siphoning;
@@ -74,7 +73,6 @@ import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Lucky;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Midas;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Nomnom;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Osmose;
-import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Slashing;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Unstable;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Vampiric;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Vicious;
@@ -351,7 +349,6 @@ public class ShadowProcsTest {
 			for (int i = 0; i < 4; i++) new Vicious().proc( w.s, w.a, w.f, 5 );
 		} );
 		row( Luck.class, w -> new Luck().proc( w.s, w.a, w.f, 1 ) );
-		row( Slashing.class, w -> new Slashing().proc( w.s, w.a, w.f, 1 ) );
 		row( CromLuck.class, w -> new CromLuck().proc( w.s, w.a, w.f, 1 ) );
 		row( AresLeech.class, w -> {
 			AresSword sword = new AresSword();
@@ -620,7 +617,6 @@ public class ShadowProcsTest {
 			w.f.damage( 5, w.h );
 		} );
 		echoes.put( Luck.class, w -> vestige( w, new Luck() ).proc( w.s, w.a, w.f, 1 ) );
-		echoes.put( Slashing.class, w -> vestige( w, new Slashing() ).proc( w.s, w.a, w.f, 1 ) );
 		echoes.put( Midas.class, w -> {
 			heapOn( w.f.pos );
 			vestige( w, new Midas() ).proc( w.s, w.h, w.f, 999 );
@@ -699,7 +695,7 @@ public class ShadowProcsTest {
 			assertNotNull( en.getKey().getSimpleName() + " as a vestige plays", e );
 			assertTrue( en.getKey().getSimpleName() + " as a vestige echoes", (flagsOf( e ) & EnchantFx.ECHO) != 0 );
 		}
-		for (Class<?> c : new Class<?>[]{ Mirrorimage.class, Mirroring.class }){
+		for (Class<?> c : new Class<?>[]{ Mirroring.class }){
 			assertTrue( c.getSimpleName() + " can be a vestige", Quality.glyphVestigePool().contains( c ) );
 			assertTrue( c.getSimpleName() + " passes its echo",
 					ElementProcsTest.source( "items/armor/glyphs/" + c.getSimpleName() + ".java" ).contains( "Quality.isVestige( armor, this )" ) );
@@ -754,7 +750,6 @@ public class ShadowProcsTest {
 			Mob image = place( new MirrorImage(), at( 5, 5 ) );
 			Dungeon.level.mobs.add( image );
 			Scene play = x -> {
-				ShadowRows.mirrorimage( x.h, x.a, 0, 0, had );
 				ShadowRows.mirroring( x.h, x.a, 0, 0, had );
 				EnchantFx.ward( EnchantLooks.of( Multiplicity.class ), x.h, x.a, 0.45f, 0, EnchantFx.CURSE, ShadowRows.multiplied( at( 4, 6 ) ) );
 			};
@@ -774,8 +769,6 @@ public class ShadowProcsTest {
 		Mob image = place( new MirrorImage(), at( 5, 5 ) );
 		Dungeon.level.mobs.add( image );
 		Game.timeTotal += 3f;
-		int[] m = rig.made( () -> ShadowRows.mirrorimage( w.h, w.a, 0, 0, had ), 30 );
-		assertTrue( "mirror image: " + m[0], m[0] > 0 && m[0] <= EnchantFx.CAP[EnchantFx.STRONG] );
 		Game.timeTotal += 3f;
 		m = rig.made( () -> ShadowRows.mirroring( w.h, w.a, 0, 0, had ), 30 );
 		assertTrue( "mirroring: " + m[0], m[0] > 0 && m[0] <= EnchantFx.CAP[EnchantFx.STRONG] );
@@ -785,15 +778,11 @@ public class ShadowProcsTest {
 		assertTrue( "multiplicity: " + m[0], m[0] > 0 && m[0] <= EnchantFx.CAP[EnchantFx.MID] );
 		//a vestige's: its echo, within an echo's cap
 		Game.timeTotal += 3f;
-		m = rig.made( () -> ShadowRows.mirrorimage( w.h, w.a, 0, EnchantFx.ECHO, had ), 30 );
-		assertTrue( "mirror image's echo: " + m[0], m[0] > 0 && m[0] <= EnchantFx.ECHO_CAP );
 		Game.timeTotal += 3f;
 		m = rig.made( () -> ShadowRows.mirroring( w.h, w.a, 0, EnchantFx.ECHO, had ), 30 );
 		assertTrue( "mirroring's echo: " + m[0], m[0] > 0 && m[0] <= EnchantFx.ECHO_CAP );
 		//no image made: nothing
 		Game.timeTotal += 3f;
-		m = rig.made( () -> ShadowRows.mirrorimage( w.h, w.a, 0, 0, ShadowRows.images() ), 30 );
-		assertEquals( 0, m[0] );
 	}
 
 	// ------------------------------------------------------------------ caps
@@ -834,7 +823,6 @@ public class ShadowProcsTest {
 				new Twisted( Vicious.class, ShadowRows.VICIOUS, false, true ),
 				new Twisted( Vicious.class, ShadowRows.BACKFIRE, false, true ),
 				new Twisted( Luck.class, null, false, true ),
-				new Twisted( Slashing.class, ShadowRows.SLASHING, false, true ),
 				new Twisted( CromLuck.class, ShadowRows.CROM, false, false ),
 				new Twisted( AresLeech.class, ShadowRows.ARES_RING, false, false ),
 				new Twisted( BuzzSaw.class, ShadowRows.buzz( 2 ), false, false ),
@@ -1030,7 +1018,6 @@ public class ShadowProcsTest {
 			{ "items/weapon/enchantments/Midas.java", 3 },
 			{ "items/weapon/enchantments/Vicious.java", 4 },
 			{ "items/weapon/enchantments/Luck.java", 0 },
-			{ "items/weapon/enchantments/Slashing.java", 0 },
 			{ "items/weapon/enchantments/CromLuck.java", 0 },
 			{ "items/weapon/enchantments/AresLeech.java", 1 },
 			{ "items/weapon/enchantments/BuzzSaw.java", 1 },
@@ -1040,7 +1027,6 @@ public class ShadowProcsTest {
 			{ "items/armor/glyphs/Affection.java", 1 },
 			{ "items/armor/glyphs/Afterimage.java", 0 },
 			{ "items/armor/glyphs/Flow.java", 1 },
-			{ "items/armor/glyphs/Mirrorimage.java", 1 },
 			{ "items/armor/glyphs/Mirroring.java", 3 },
 			{ "items/armor/glyphs/Obfuscation.java", 0 },
 			{ "items/armor/glyphs/Phasing.java", 1 },

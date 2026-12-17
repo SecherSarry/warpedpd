@@ -55,7 +55,7 @@ public class RingOfDisintegration extends Artifact {
 	{
 		image = ItemSpriteSheet.ARTIFACT_DISINTEGRATION;
 
-		levelCap = 10;
+		levelCap = 100000;
 
 		charge = 0;
 		partialCharge = 0;

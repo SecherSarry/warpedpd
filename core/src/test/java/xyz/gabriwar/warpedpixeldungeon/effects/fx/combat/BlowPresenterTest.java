@@ -538,7 +538,7 @@ public class BlowPresenterTest {
 		final float mid = EnchantFx.strengthOf( EnchantFx.MID );
 		final Class<?>[] three = { xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Blazing.class,
 				xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Chilling.class,
-				xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Venomous.class };
+				xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Poison.class };
 
 		//three procs on one blow, against one alone and today's three
 		Game.timeTotal += 2f;

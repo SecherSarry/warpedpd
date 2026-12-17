@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2022 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * Warped Pixel Dungeon
  * Copyright (C) 2026 Gabriel Duarte Guerra (gabriwar)
@@ -24,37 +24,23 @@
 
 package xyz.gabriwar.warpedpixeldungeon.items.armor.glyphs;
 
-import xyz.gabriwar.warpedpixeldungeon.Dungeon;
 import xyz.gabriwar.warpedpixeldungeon.actors.Char;
 import xyz.gabriwar.warpedpixeldungeon.items.armor.Armor;
-import xyz.gabriwar.warpedpixeldungeon.items.rarity.Quality;
-import xyz.gabriwar.warpedpixeldungeon.items.rings.RingOfArcana;
-import xyz.gabriwar.warpedpixeldungeon.items.scrolls.ScrollOfMirrorImage;
 import xyz.gabriwar.warpedpixeldungeon.sprites.ItemSprite;
-import xyz.gabriwar.warpedpixeldungeon.effects.fx.enchant.rows.ShadowRows;
-import java.util.Set;
-import xyz.gabriwar.warpedpixeldungeon.actors.mobs.Mob;
-import com.watabou.utils.Random;
 
+/**
+ * Retired glyph: an empty shell that exists only so a save naming it can still be read.
+ * It does nothing when it procs, and Armor.restoreFromBundle drops it on load, so armour
+ * carrying it comes back uninscribed instead of carrying a dead effect. Its live replacement
+ * is Mirroring, which now sits in the common glyph pool.
+ */
+@Deprecated
 public class Mirrorimage extends Armor.Glyph {
 
-    private static ItemSprite.Glowing ORANGE = new ItemSprite.Glowing( 0xE0AD2F );
+    private static final ItemSprite.Glowing ORANGE = new ItemSprite.Glowing( 0xE0AD2F );
 
     @Override
-    public int proc(Armor armor, Char attacker, Char defender, int damage) {
-        int level = Math.max( 0, armor.buffedLvl() );
-
-        // lvl 0 - 20%
-        // lvl 1 - 33%
-        // lvl 2 - 43%
-        float procChance = (1+level)/(float)(5+level) * procChanceMultiplier(defender);
-        float powerMulti = Math.max(1f, procChance);
-
-        if (Random.Float() < procChance && defender == Dungeon.hero){
-            Set<Mob> had = ShadowRows.images();
-            ScrollOfMirrorImage.spawnImages(Dungeon.hero, (int)powerMulti);
-            ShadowRows.mirrorimage( defender, attacker, level(), ShadowRows.echo( Quality.isVestige( armor, this ) ), had );
-        }
+    public int proc( Armor armor, Char attacker, Char defender, int damage ) {
         return damage;
     }
 
@@ -62,5 +48,4 @@ public class Mirrorimage extends Armor.Glyph {
     public ItemSprite.Glowing glowing() {
         return ORANGE;
     }
-
 }

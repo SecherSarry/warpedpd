@@ -62,7 +62,6 @@ import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Midas;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Nomnom;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Osmose;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Projecting;
-import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Slashing;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Unstable;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Vampiric;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Vicious;
@@ -151,7 +150,6 @@ public final class ShadowExhibits {
 					new Shown( Midas.class, ShadowRows.MIDAS_KILL ),
 					new Shown( Vicious.class, ShadowRows.VICIOUS ),
 					new Shown( Luck.class, null ),
-					new Shown( Slashing.class, ShadowRows.SLASHING ),
 					new Shown( CromLuck.class, ShadowRows.CROM ),
 					new Shown( AresLeech.class, ShadowRows.ARES_RING ),
 					new Shown( BuzzSaw.class, ShadowRows.buzz( 1 ) ),
@@ -211,11 +209,6 @@ public final class ShadowExhibits {
 				GLog.i( "  Afterimage: the blow goes through a ghost" );
 				foe.sprite.attack( wearer.ch.pos );
 				ShadowRows.afterimageDodge( wearer.ch, foe.ch );
-			} );
-			s.after( 3.3f, () -> {
-				GLog.i( "  Mirror image: images step out of the wearer" );
-				foe.sprite.attack( wearer.ch.pos );
-				ShadowRows.mirrorimage( wearer.ch, foe.ch, 0, 0, images( s, s.cell( -1, -1 ), s.cell( -2, -1 ) ) );
 			} );
 			s.after( 4.8f, () -> {
 				GLog.i( "  Mirroring: a mirror pane, flipped ghosts" );
@@ -361,11 +354,6 @@ public final class ShadowExhibits {
 				GLog.i( "  Afterimage" );
 				foe.sprite.attack( wearer.ch.pos );
 				ShadowRows.afterimageDodge( wearer.ch, foe.ch );
-			} );
-			s.after( 6.0f, () -> {
-				GLog.i( "  Mirror image" );
-				foe.sprite.attack( wearer.ch.pos );
-				ShadowRows.mirrorimage( wearer.ch, foe.ch, 0, 0, images( s, s.cell( -1, -1 ) ) );
 			} );
 			s.after( 7.5f, () -> {
 				GLog.i( "  Phasing" );

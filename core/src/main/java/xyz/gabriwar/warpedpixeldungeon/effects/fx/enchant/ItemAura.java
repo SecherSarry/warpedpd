@@ -43,7 +43,6 @@ import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Blooming;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.BuzzSaw;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Chilling;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Corrupting;
-import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Eldritch;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Grim;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Holy;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Hunting;
@@ -52,7 +51,6 @@ import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Lucky;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Midas;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Paralysis;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Projecting;
-import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Slashing;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Surging;
 import xyz.gabriwar.warpedpixeldungeon.items.weapon.enchantments.Vicious;
 import xyz.gabriwar.warpedpixeldungeon.sprites.ItemSprite;
@@ -79,7 +77,7 @@ import java.util.ArrayList;
  * orbiting at half speed; an item that gained its magic under a second ago runs three times as fast.
  *
  * Some rows twist their motif (the art spec's 6 and 7): Chilling's rime glint, Lucky's clover, the
- * dark looks' rims (Eldritch's eye, Grim's crawl...), Paralysis's ring that stops dead, Vicious's
+ * dark looks' rims (Grim's crawl...), Paralysis's ring that stops dead, Vicious's
  * bead splitting as it falls and its serration glinting, Slashing's streak across the blade,
  * Ancient's runes of age (one, and one more for each four kills toward its attunement), Midas's
  * one coin with gold falling off it, and Polarized's backlight split red and blue (the dark halo's
@@ -409,8 +407,6 @@ public final class ItemAura {
 		boolean rimSlot = ItemLooks.dark( l ) && j == 1;
 		if (l.motif == Motif.GHOST){
 			q.sheet( Assets.Sprites.ITEMS, true );
-		} else if (rimSlot && l.of == Eldritch.class){
-			q.sheet( Assets.Effects.FX_LIGHT, true );
 		} else {
 			q.sheet( Assets.Effects.FX_SHEET, light( l, rimSlot ) );
 		}
@@ -421,7 +417,7 @@ public final class ItemAura {
 	//serration, Slashing's streak, Ancient's runes, Midas's falling gold
 	private boolean twistLight( EnchantLook l, int j, int n ){
 		Class<?> c = l.of;
-		return (c == Paralysis.class && j == 0) || (c == Vicious.class && n > 2 && j == n - 1) || (c == Slashing.class && j == 0)
+		return (c == Paralysis.class && j == 0) || (c == Vicious.class && n > 2 && j == n - 1)
 				|| (c == Ancient.class && j < Math.min( n, key.runes )) || (c == Midas.class && j > 0);
 	}
 
@@ -634,7 +630,6 @@ public final class ItemAura {
 		}
 		//the rows that twist their motif: Paralysis, Slashing, Vicious, Midas, Ancient
 		if (l.of == Paralysis.class) return j == 0 && stillRing( q, l, t, cx, sy, h, alpha );
-		if (l.of == Slashing.class && j == 0) return streak( q, l, t, cx, cy, alpha );
 		if (l.of == Vicious.class) return vicious( q, l, j, n, t, spacing, sx, sy, w, h, alpha );
 		if (l.of == Midas.class){
 			if (j == 0) return orbit( q, l, 0, 1, t, cx, cy, w, h, alpha );
@@ -996,14 +991,7 @@ public final class ItemAura {
 	//a dark look's second mote: the edge of its darkness - Eldritch's red eye opening, Grim's pale
 	//glint crawling the edge, Corrupting's violet drop, Jupiter's lilac spark, else a glint of its rim
 	private boolean rim( Quad q, EnchantLook l, float t, float sx, float sy, float w, float h, float alpha ){
-		if (l.of == Eldritch.class){
-			float k = Profile.mod( t, 3.5f );
-			if (k >= 0.5f) return false;
-			q.frame( FxFrames.Light.EYE_7[k < 0.1f || k > 0.4f ? 0 : 1] );
-			q.hardlight( 0xFF4060 );
-			at( q, sx + w / 2f, sy + h * 0.35f );
-			q.am = 0.85f * alpha;
-		} else if (l.of == Grim.class){
+		if (l.of == Grim.class){
 			float k = Profile.mod( t, 2.4f );
 			if (k >= 1.2f) return false;
 			float p = k / 1.2f;
