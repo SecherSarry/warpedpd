@@ -180,7 +180,6 @@ import xyz.gabriwar.warpedpixeldungeon.items.AdamantArmor;
 import xyz.gabriwar.warpedpixeldungeon.items.AdamantRing;
 import xyz.gabriwar.warpedpixeldungeon.items.AdamantWand;
 import xyz.gabriwar.warpedpixeldungeon.items.AdamantWeapon;
-import xyz.gabriwar.warpedpixeldungeon.items.ArmorKit;
 import xyz.gabriwar.warpedpixeldungeon.items.ActiveMrDestructo;
 import xyz.gabriwar.warpedpixeldungeon.items.ActiveMrDestructo2;
 import xyz.gabriwar.warpedpixeldungeon.items.InactiveMrDestructo;
@@ -431,7 +430,7 @@ public enum Catalog {
 				AnkhChain.class, FoodPouch.class, xyz.gabriwar.warpedpixeldungeon.items.bags.BuildersSatchel.class,
 				AutoPotion.class, Spectacles.class,
 				AresSword.class, CromCruachAxe.class, LokisFlail.class, NeptunusTrident.class,
-				Chainsaw.class, Spork.class, ArmorKit.class,
+				Chainsaw.class, Spork.class,
 				//what keeps a sandstorm off (items/misc/DesertWear)
 				xyz.gabriwar.warpedpixeldungeon.items.misc.SandGoggles.class, xyz.gabriwar.warpedpixeldungeon.items.misc.DesertScarf.class );
 

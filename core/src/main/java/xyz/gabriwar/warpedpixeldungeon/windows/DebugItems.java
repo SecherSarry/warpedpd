@@ -25,7 +25,6 @@ final class DebugItems {
         xyz.gabriwar.warpedpixeldungeon.items.AncientCoin.class,
         xyz.gabriwar.warpedpixeldungeon.items.Ankh.class,
         xyz.gabriwar.warpedpixeldungeon.items.ArcaneResin.class,
-        xyz.gabriwar.warpedpixeldungeon.items.ArmorKit.class,
         xyz.gabriwar.warpedpixeldungeon.items.ArrowBag.class,
         xyz.gabriwar.warpedpixeldungeon.items.ArrowItem.class,
         xyz.gabriwar.warpedpixeldungeon.items.Bone.class,

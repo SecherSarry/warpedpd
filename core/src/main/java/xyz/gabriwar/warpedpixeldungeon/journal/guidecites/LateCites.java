@@ -111,7 +111,6 @@ import xyz.gabriwar.warpedpixeldungeon.actors.mobs.quest.vault.VaultSkeleton;
 import xyz.gabriwar.warpedpixeldungeon.items.Amulet;
 import xyz.gabriwar.warpedpixeldungeon.items.AncientCoin;
 import xyz.gabriwar.warpedpixeldungeon.items.Ankh;
-import xyz.gabriwar.warpedpixeldungeon.items.ArmorKit;
 import xyz.gabriwar.warpedpixeldungeon.items.Bone;
 import xyz.gabriwar.warpedpixeldungeon.items.BookOfDead;
 import xyz.gabriwar.warpedpixeldungeon.items.BookOfLife;
@@ -371,7 +370,6 @@ public final class LateCites {
 				.mob( Wraith.class, "wraith" )
 				.item( Gold.class, "gold" )
 				.item( SkeletonKey.class, "skeleton key" )
-				.item( ArmorKit.class, "armor kit" )
 				.item( KingsCrown.class, "Dwarf King's crown", "crown" );
 	}
 

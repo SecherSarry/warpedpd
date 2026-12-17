@@ -28,9 +28,7 @@ import xyz.gabriwar.warpedpixeldungeon.Badges;
 import xyz.gabriwar.warpedpixeldungeon.Dungeon;
 import xyz.gabriwar.warpedpixeldungeon.actors.Char;
 import xyz.gabriwar.warpedpixeldungeon.actors.buffs.Buff;
-import xyz.gabriwar.warpedpixeldungeon.items.ArmorKit;
 import xyz.gabriwar.warpedpixeldungeon.items.Gold;
-import xyz.gabriwar.warpedpixeldungeon.items.keys.SkeletonKey;
 import xyz.gabriwar.warpedpixeldungeon.messages.Messages;
 import xyz.gabriwar.warpedpixeldungeon.scenes.GameScene;
 import xyz.gabriwar.warpedpixeldungeon.sprites.DwarfKingTombSprite;
@@ -128,8 +126,8 @@ public class DwarfKingTomb extends Mob {
 		}
 
 		GameScene.bossSlain();
-		Dungeon.level.drop(new ArmorKit(), pos).sprite.drop();
-		Dungeon.level.drop(new SkeletonKey(Dungeon.depth), pos).sprite.drop();
+		//Dungeon.level.drop(new ArmorKit(), pos).sprite.drop();
+		//Dungeon.level.drop(new SkeletonKey(Dungeon.depth), pos).sprite.drop();
 		Dungeon.level.drop(new Gold(Random.IntRange(4900, 9999)), pos).sprite.drop();
 
 		super.die(cause);

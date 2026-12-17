@@ -24,110 +24,12 @@
 
 package xyz.gabriwar.warpedpixeldungeon.items;
 
-import xyz.gabriwar.warpedpixeldungeon.Assets;
-import xyz.gabriwar.warpedpixeldungeon.actors.hero.Hero;
-import xyz.gabriwar.warpedpixeldungeon.audio.SpatialSound;
-import xyz.gabriwar.warpedpixeldungeon.effects.Speck;
-import xyz.gabriwar.warpedpixeldungeon.items.armor.Armor;
-import xyz.gabriwar.warpedpixeldungeon.items.armor.ClassArmor;
-import xyz.gabriwar.warpedpixeldungeon.messages.Messages;
-import xyz.gabriwar.warpedpixeldungeon.scenes.GameScene;
-import xyz.gabriwar.warpedpixeldungeon.sprites.HeroSprite;
-import xyz.gabriwar.warpedpixeldungeon.sprites.ItemSpriteSheet;
-import xyz.gabriwar.warpedpixeldungeon.utils.GLog;
-import xyz.gabriwar.warpedpixeldungeon.windows.WndBag;
-
-import java.util.ArrayList;
+import com.watabou.utils.Bundle;
 
 public class ArmorKit extends Item {
 
-	private static final float TIME_TO_UPGRADE = 2;
-
-	private static final String AC_APPLY = "APPLY";
-
-	{
-		image = ItemSpriteSheet.KIT;
-
-		unique = true;
-	}
-
 	@Override
-	public ArrayList<String> actions(Hero hero) {
-		ArrayList<String> actions = super.actions(hero);
-		actions.add(AC_APPLY);
-		return actions;
+	public void restoreFromBundle(Bundle bundle) {
+		this.quantity = 0;
 	}
-
-	@Override
-	public void execute(Hero hero, String action) {
-
-		super.execute(hero, action);
-
-		if (action.equals(AC_APPLY)) {
-			curUser = hero;
-			GameScene.selectItem(itemSelector);
-		}
-	}
-
-	private void upgrade(Armor armor) {
-
-		detach(curUser.belongings.backpack);
-
-		curUser.sprite.centerEmitter().start(Speck.factory(Speck.EVOKE), 0.05f, 10);
-		curUser.spend(TIME_TO_UPGRADE);
-		curUser.busy();
-
-		GLog.w(Messages.get(this, "upgraded", armor.name()));
-
-		ClassArmor classArmor = ClassArmor.upgrade(curUser, armor);
-		if (curUser.belongings.armor == armor) {
-
-			curUser.belongings.armor = classArmor;
-			((HeroSprite) curUser.sprite).updateArmor();
-
-		} else {
-
-			armor.detach(curUser.belongings.backpack);
-			classArmor.collect(curUser.belongings.backpack);
-
-		}
-
-		curUser.sprite.operate(curUser.pos);
-		SpatialSound.play(Assets.Sounds.EVOKE, curUser);
-	}
-
-	@Override
-	public boolean isUpgradable() {
-		return false;
-	}
-
-	@Override
-	public boolean isIdentified() {
-		return true;
-	}
-
-	@Override
-	public int value() {
-		return 50 * quantity;
-	}
-
-	private final WndBag.ItemSelector itemSelector = new WndBag.ItemSelector() {
-
-		@Override
-		public String textPrompt() {
-			return Messages.get(ArmorKit.class, "select");
-		}
-
-		@Override
-		public boolean itemSelectable(Item item) {
-			return item instanceof Armor && !(item instanceof ClassArmor);
-		}
-
-		@Override
-		public void onSelect(Item item) {
-			if (item != null) {
-				ArmorKit.this.upgrade((Armor) item);
-			}
-		}
-	};
 }

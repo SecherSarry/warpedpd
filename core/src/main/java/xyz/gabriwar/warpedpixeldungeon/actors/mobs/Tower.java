@@ -212,7 +212,7 @@ public class Tower extends Mob implements Callback {
 
 		if (bossAlive == 0) {
 			GameScene.bossSlain();
-			trackedDrop(new SkeletonKey(Dungeon.depth), 0);
+			//trackedDrop(new SkeletonKey(Dungeon.depth), 0);
 			trackedDrop(new Gold(Random.Int(3000, 6000)), 1);
 			Badges.validateBossSlain();
 		}
