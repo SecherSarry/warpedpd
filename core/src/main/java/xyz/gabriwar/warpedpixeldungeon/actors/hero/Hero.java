@@ -208,10 +208,13 @@ import xyz.gabriwar.warpedpixeldungeon.journal.Catalog;
 import xyz.gabriwar.warpedpixeldungeon.journal.GuideGraph;
 import xyz.gabriwar.warpedpixeldungeon.journal.GuideProgress;
 import xyz.gabriwar.warpedpixeldungeon.journal.Notes;
+import xyz.gabriwar.warpedpixeldungeon.levels.CavesLevel;
 import xyz.gabriwar.warpedpixeldungeon.levels.Level;
+import xyz.gabriwar.warpedpixeldungeon.levels.MineLevel;
 import xyz.gabriwar.warpedpixeldungeon.levels.MiningLevel;
 import xyz.gabriwar.warpedpixeldungeon.levels.RegularLevel;
 import xyz.gabriwar.warpedpixeldungeon.levels.Terrain;
+import xyz.gabriwar.warpedpixeldungeon.levels.overworld.OverworldLevel;
 import xyz.gabriwar.warpedpixeldungeon.levels.rooms.connection.ConnectionRoom;
 import xyz.gabriwar.warpedpixeldungeon.levels.VaultLevel;
 import xyz.gabriwar.warpedpixeldungeon.levels.features.Chasm;
@@ -2589,7 +2592,7 @@ public class Hero extends Char {
 
 						//1 hunger spent total
 						if (Dungeon.level.map[action.dst] == Terrain.WALL_DECO
-								&& Dungeon.level instanceof MiningLevel){
+								&& (Dungeon.level instanceof MineLevel || Dungeon.level instanceof CavesLevel)){
 							DarkGold gold = new DarkGold();
 							// Credit the acting hero (Hero.this), not Dungeon.hero — a remote
 							// miner must collect into THEIR own backpack/favor.
@@ -3719,8 +3722,9 @@ public class Hero extends Char {
 			curAction = new HeroAction.Work( cell, xyz.gabriwar.warpedpixeldungeon.homestead.gathering.Gathering.tapJob( this, cell ) );
 
 		//TODO perhaps only trigger this if hero is already adjacent? reducing mistaps
-		} else if ((Dungeon.level instanceof MiningLevel
-					|| (Dungeon.level instanceof xyz.gabriwar.warpedpixeldungeon.levels.overworld.OverworldLevel
+		} else if ((Dungeon.level instanceof MineLevel
+					|| Dungeon.level instanceof CavesLevel
+					|| (Dungeon.level instanceof OverworldLevel
 						&& Dungeon.level.insideMap(cell))) &&
 					belongings.getItem(Pickaxe.class) != null &&
 				(Dungeon.level.map[cell] == Terrain.WALL
@@ -3731,7 +3735,7 @@ public class Hero extends Char {
 			curAction = new HeroAction.Mine( cell );
 
 		//the world's rock with a mason's hammer and no pick: broken as the pick breaks it, slower
-		} else if (Dungeon.level instanceof xyz.gabriwar.warpedpixeldungeon.levels.overworld.OverworldLevel
+		} else if (Dungeon.level instanceof OverworldLevel
 				&& Dungeon.level.insideMap( cell )
 				&& belongings.getItem( Pickaxe.class ) == null
 				&& belongings.getItem( xyz.gabriwar.warpedpixeldungeon.items.weapon.melee.MasonsHammer.class ) != null
