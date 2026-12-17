@@ -70,6 +70,7 @@ public class TitleScene extends PixelScene {
 
 	private StyledButton btnPlay;
 	private StyledButton btnSupport;
+	private StyledButton btnTranslation;
 	private StyledButton btnRankings;
 	private StyledButton btnJournal;
 	private StyledButton btnNews;
@@ -181,6 +182,9 @@ public class TitleScene extends PixelScene {
 		btnSupport = new SupportButton(GREY_TR, Messages.get(this, "support"));
 		add(btnSupport);
 
+		btnTranslation = new TranslationButton(GREY_TR, "翻译相关");
+		add(btnTranslation);
+
 		btnRankings = new StyledButton(GREY_TR,Messages.get(this, "rankings")){
 			@Override
 			protected void onClick() {
@@ -240,7 +244,9 @@ public class TitleScene extends PixelScene {
 			btnPlay.setRect(btnAreaLeft, insets.top + topRegion+GAP, (buttonAreaWidth/2)-1, BTN_HEIGHT);
 			align(btnPlay);
 			btnMultiplayer.setRect(btnPlay.right()+2, btnPlay.top(), btnPlay.width(), BTN_HEIGHT);
-			btnSupport.setRect(btnPlay.left(), btnPlay.bottom()+ GAP, buttonAreaWidth, BTN_HEIGHT);
+			float sideButtonWidth = (buttonAreaWidth - 2) / 2f;
+			btnSupport.setRect(btnPlay.left(), btnPlay.bottom()+ GAP, sideButtonWidth, BTN_HEIGHT);
+			btnTranslation.setRect(btnSupport.right()+2, btnSupport.top(), sideButtonWidth, BTN_HEIGHT);
 			btnRankings.setRect(btnPlay.left(), btnSupport.bottom()+ GAP, (float) (Math.floor(buttonAreaWidth/3f)-1), BTN_HEIGHT);
 			btnJournal.setRect(btnRankings.right()+2, btnRankings.top(), btnRankings.width(), BTN_HEIGHT);
 			btnNews.setRect(btnJournal.right()+2, btnJournal.top(), btnRankings.width(), BTN_HEIGHT);
@@ -252,7 +258,9 @@ public class TitleScene extends PixelScene {
 			btnPlay.setRect(btnAreaLeft, insets.top + topRegion+GAP, buttonAreaWidth, BTN_HEIGHT);
 			align(btnPlay);
 			btnMultiplayer.setRect(btnPlay.left(), btnPlay.bottom()+ GAP, btnPlay.width(), BTN_HEIGHT);
-			btnSupport.setRect(btnPlay.left(), btnMultiplayer.bottom()+ GAP, btnPlay.width(), BTN_HEIGHT);
+			float sideButtonWidth = (btnPlay.width() - 2) / 2f;
+			btnSupport.setRect(btnPlay.left(), btnMultiplayer.bottom()+ GAP, sideButtonWidth, BTN_HEIGHT);
+			btnTranslation.setRect(btnSupport.right()+2, btnSupport.top(), sideButtonWidth, BTN_HEIGHT);
 			btnRankings.setRect(btnPlay.left(), btnSupport.bottom()+ GAP, (btnPlay.width()/2)-1, BTN_HEIGHT);
 			btnJournal.setRect(btnRankings.right()+2, btnRankings.top(), btnRankings.width(), BTN_HEIGHT);
 			btnNews.setRect(btnRankings.left(), btnRankings.bottom()+ GAP, btnRankings.width(), BTN_HEIGHT);
@@ -356,6 +364,7 @@ public class TitleScene extends PixelScene {
 		btnPlay.enable(alpha != 0);
 		btnMultiplayer.enable(alpha != 0);
 		btnSupport.enable(alpha != 0);
+		btnTranslation.enable(alpha != 0);
 		btnRankings.enable(alpha != 0);
 		btnJournal.enable(alpha != 0);
 		btnNews.enable(alpha != 0);
@@ -366,6 +375,7 @@ public class TitleScene extends PixelScene {
 		btnPlay.alpha(alpha);
 		btnMultiplayer.alpha(alpha);
 		btnSupport.alpha(alpha);
+		btnTranslation.alpha(alpha);
 		btnRankings.alpha(alpha);
 		btnJournal.alpha(alpha);
 		btnNews.alpha(alpha);
@@ -522,6 +532,20 @@ public class TitleScene extends PixelScene {
 		@Override
 		protected void onClick() {
 			WarpedPixelDungeon.switchNoFade(SupporterScene.class);
+		}
+	}
+
+	private static class TranslationButton extends StyledButton{
+
+		public TranslationButton( Chrome.Type type, String label ){
+			super(type, label);
+			icon(Icons.get(Icons.GOLD));
+			textColor(Window.TITLE_COLOR);
+		}
+
+		@Override
+		protected void onClick() {
+			WarpedPixelDungeon.switchNoFade(TranslationIssueScene.class);
 		}
 	}
 }
