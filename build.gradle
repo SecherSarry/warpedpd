@@ -11,8 +11,8 @@ buildscript {
 allprojects {
 
     ext {
-        appName = 'Warped Pixel Dungeon'
-        appPackageName = 'xyz.gabriwar.warpedpixeldungeon'
+        appName = '扭曲地牢重置版'
+        appPackageName = 'com.sechersarry.rewarpedpixeldungeon'
 
         //CI passes the commit count. Play already holds code 9476 from a branch whose
         //history was later rewritten, so the raw count (9411 on master) would go
@@ -21,11 +21,13 @@ allprojects {
         //raised 79 -> 158 when 11094 went to Play as 11173 (its code was passed with the offset
         //already added, so the offset counted twice); every later build must clear it
         appVersionCodeBump = 158
-        appVersionCode = (project.hasProperty('appVersionCode') ? project.appVersionCode.toInteger() : 894) + appVersionCodeBump
+        appVersionCode = 2605
         //versionName auto-bumps +1 per commit, each slot rolling 0-9 with carry
         //(commit 9127 -> 3.4.0, 9128 -> 3.4.1, ..., 9129 -> 3.4.2, 9139 -> 3.5.2).
-        def _vv = appVersionCode - 8787
-        appVersionName = _vv > 0 ? "${_vv.intdiv(100)}.${_vv.intdiv(10) % 10}.${_vv % 10}" : '3.4.0'
+        //def _vv = appVersionCode - 8787
+        def _vv = 2605
+        //appVersionName = _vv > 0 ? "${_vv.intdiv(100)}.${_vv.intdiv(10) % 10}.${_vv % 10}" : '3.4.0'
+        appVersionName = "26.0.4fix1"
 
         appJavaCompatibility = JavaVersion.VERSION_11
 
