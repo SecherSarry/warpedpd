@@ -128,9 +128,12 @@ public final class WarpedUpdates {
 
 	/** Newest first. */
 	public static final Entry[] ALL = {
+		new Entry( 11390, icon( Icons.WARNING ), "重制版",
+					"重制版更新",
+					"fix1修复了部分文本。" ),
 		new Entry( 11390, icon( Icons.WARNING ), "Sokoban portals work",
-				"Sokoban portals take you across again, so the puzzles can be finished.",
-				"A Sokoban portal sends you to a part of the floor you cannot walk to. It refused every time, saying it could not reach there, and left the puzzle impossible to finish. Portals now take you across." ),
+					"Sokoban portals take you across again, so the puzzles can be finished.",
+					"A Sokoban portal sends you to a part of the floor you cannot walk to. It refused every time, saying it could not reach there, and left the puzzle impossible to finish. Portals now take you across." ),
 		new Entry( 11389, icon( Icons.BACKPACK ), "Drop and throw stacks",
 				"Dropping or throwing a stack now asks how many.",
 				"Dropping a stack asks how many to drop, from one to all of it. Throwing a stack asks the same, and the stack lands together where it falls, so you can throw all four ritual candles, a pile of ore or a bundle of logs at once. Weapons, and anything that acts where it lands (potions, seeds, bombs, runestones), are still thrown one at a time." ),
@@ -167,6 +170,9 @@ public final class WarpedUpdates {
 		new Entry( 11383, icon( Icons.COMPASS ), "Softer borders",
 				"Along some stretches, two grounds of the world now run into each other over a few cells.",
 				"Grass, sand, snow and bare earth used to meet on a line everywhere. Now, along some stretches of a border, each thins out over the other in tufts for up to five cells; along others they still meet sharply. It changes how the land looks and nothing else." ),
+		//the rewrite's own notes, newest release first
+		new Entry( 11382, icon( Icons.WARNING ), "重制版","重制版更新",
+				"补全了部分文本；修复了鼠王战斗崩溃bug；修复了神器生成异常bug；修复了背包商人生成错误bug。" ),
 		new Entry( 11382, icon( Icons.STAIRS ), "Ravines and sinkholes",
 				"The surface now has ravines and sinkholes: you see the caves at the bottom from above.",
 				"A ravine is a long winding crack in open land, a sinkhole a round hole where a cave's roof fell in. Both are cut one to three cave slices deep, in ledges, with broken rock round the rim, and from the surface you see the cave floor at the bottom. There is no stair: stepping in is a fall to the floor. A road crosses a ravine on a bridge of rock. A cave mouth now shows the cave's floor inside its ring of rock too. They appear in land you have walked before as well: look before you step in places you know." ),
@@ -221,6 +227,10 @@ public final class WarpedUpdates {
 		new Entry( 11378, item( ItemSpriteSheet.CRIMSON_PHASE ), "The blood moon's hunt",
 				"Blood moons now come about once a season, and send a hunter after you with a prize.",
 				"A blood moon used to be so rare that almost nobody saw one. It now rises on about one night in ten, at most once a season, and lasts 400 turns. Fifty turns after the sky turns red, one of the floor's own monsters comes for you as the moon's hunter: it hits a third harder, takes a third less damage and knows where you are. Kill it before the moon clears and it drops the Crimson Phase, a new trinket that makes your health come back half again as fast at night; later hunters drop a ring." ),
+		new Entry( 11377, icon( Icons.WARNING ), "重制版", "重制版更新",
+				"重制版修复了推羊关，暗金挖掘，65层，boss战利品多余钥匙的bug。" +
+				"\n\nfix1修复了升级卷轴、力量药剂、奥术刻笔生成异常的问题；加强了寒冰之戒和解离之戒，它们的等级上限为10w；将箭袋作为推羊第四关的奖励。" +
+				"\n\nfix2加入了背包商人，固定刷新在商人旁会售卖和扩容所有背包；红龙和蓝龙会免疫对应类型的debuff，并且所有龙都可以在水中灭火；移除了部分定位重复的刻印；新加了Boss鼠王，返程中或持有Yendor护符与鼠王NPC对话触发；取消了神器生成限制。"),
 		new Entry( 11377, item( ItemSpriteSheet.ARTIFACT_TOOLKIT ), "Toolkit freeze fixed",
 				"The alchemist's toolkit no longer freezes the game after a big experience gain.",
 				"Gaining a lot of experience at once with the alchemist's toolkit equipped could freeze the game for many seconds, or for good. The toolkit now takes in all the energy at once." ),
