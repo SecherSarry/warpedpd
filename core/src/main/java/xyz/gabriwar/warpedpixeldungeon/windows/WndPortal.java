@@ -22,15 +22,6 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>
  */
 
-/*
- * Warped Pixel Dungeon
- *
- * Portal gate UI. Dispatches by PortalGate state:
- *   LOCKED → pay flow
- *   ACTIVE → travel destination list
- *   DEAD   → broken message
- */
-
 package xyz.gabriwar.warpedpixeldungeon.windows;
 
 import xyz.gabriwar.warpedpixeldungeon.Assets;
@@ -74,10 +65,10 @@ public class WndPortal extends WndOptions {
 
 	private static String title(PortalGate p) {
 		switch (p.state) {
-			case ACTIVE: return "Portal Gate";
-			case DEAD:   return "Broken Portal";
+			case ACTIVE: return Messages.get(WndPortal.class, "title_active");
+			case DEAD:   return Messages.get(WndPortal.class, "title_dead");
 			case LOCKED:
-			default:     return "Inactive Portal";
+			default:     return Messages.get(WndPortal.class, "title_locked");
 		}
 	}
 
@@ -86,15 +77,15 @@ public class WndPortal extends WndOptions {
 			case ACTIVE:
 				List<Integer> dests = Portals.travelable(Portals.keyHere());
 				if (dests.isEmpty()) {
-					return "This gate is humming with energy, but no other portals are active. Discover and unlock more to travel between them.\n\nEach trip costs 150 hunger.";
+					return Messages.get(WndPortal.class, "msg_active_no_dest");
 				}
-				return "Channel the gate to travel to another active portal.\n\nEach trip costs 150 hunger.";
+				return Messages.get(WndPortal.class, "msg_active");
 			case DEAD:
-				return "The keeper is gone. The gate is dark and silent — its magic will not answer.";
+				return Messages.get(WndPortal.class, "msg_dead");
 			case LOCKED:
 			default:
 				int cost = Portals.costForDepth(Dungeon.depth);
-				return "The shopkeeper eyes the gate behind them. \"Activate this gate for " + cost + " gold and it'll carry you between every gate you've lit. Once paid, the magic stays with you.\"";
+				return Messages.get(WndPortal.class, "msg_locked", cost);
 		}
 	}
 
@@ -103,24 +94,26 @@ public class WndPortal extends WndOptions {
 			case ACTIVE: {
 				List<Integer> dests = Portals.travelable(Portals.keyHere());
 				if (dests.isEmpty()) {
-					return new String[]{ "Leave" };
+					return new String[]{ Messages.get(WndPortal.class, "leave") };
 				}
 				String[] out = new String[dests.size() + 1];
 				for (int i = 0; i < dests.size(); i++) {
 					out[i] = depthLabel(dests.get(i));
 				}
-				out[dests.size()] = "Leave";
+				out[dests.size()] = Messages.get(WndPortal.class, "leave");
 				return out;
 			}
 			case DEAD:
-				return new String[]{ "Leave" };
+				return new String[]{ Messages.get(WndPortal.class, "leave") };
 			case LOCKED:
 			default: {
 				int cost = Portals.costForDepth(Dungeon.depth);
 				boolean canAfford = Dungeon.gold >= cost;
 				return new String[]{
-						canAfford ? ("Pay " + cost + " gold") : ("Pay " + cost + " gold (not enough)"),
-						"Leave"
+						canAfford
+								? Messages.get(WndPortal.class, "pay", cost)
+								: Messages.get(WndPortal.class, "pay_no_gold", cost),
+						Messages.get(WndPortal.class, "leave")
 				};
 			}
 		}
@@ -132,18 +125,18 @@ public class WndPortal extends WndOptions {
 		}
 		int depth = Portals.depthOf(key);
 		if (Portals.branchOf(key) == xyz.gabriwar.warpedpixeldungeon.levels.SpiderNestLevel.SPIDER_BRANCH) {
-			return "Spider Nest — Floor " + depth;
+			return Messages.get(WndPortal.class, "spider_nest", depth);
 		}
 		String region;
 		switch ((depth - 1) / 5) {
-			case 0: region = "Sewers";  break;
-			case 1: region = "Prison";  break;
-			case 2: region = "Caves";   break;
-			case 3: region = "City";    break;
-			case 4: region = "Halls";   break;
-			default: region = "Floor";  break;
+			case 0: region = Messages.get(WndPortal.class, "region_sewers");  break;
+			case 1: region = Messages.get(WndPortal.class, "region_prison");  break;
+			case 2: region = Messages.get(WndPortal.class, "region_caves");   break;
+			case 3: region = Messages.get(WndPortal.class, "region_city");    break;
+			case 4: region = Messages.get(WndPortal.class, "region_halls");   break;
+			default: region = Messages.get(WndPortal.class, "region_floor");  break;
 		}
-		return region + " — Floor " + depth;
+		return Messages.get(WndPortal.class, "floor_label", region, depth);
 	}
 
 	// Read state from registry rather than this.portal — these callbacks fire
@@ -210,10 +203,10 @@ public class WndPortal extends WndOptions {
 		boolean wouldStarve = h != null && (h.hunger() + TELEPORT_HUNGER >= Hunger.STARVING);
 		if (wouldStarve) {
 			GameScene.show(new WndOptions(
-					"Channel anyway?",
-					"You are too weak — channeling the portal now will leave you starving.",
-					"Travel anyway",
-					"Cancel"
+					Messages.get(WndPortal.class, "starve_title"),
+					Messages.get(WndPortal.class, "starve_msg"),
+					Messages.get(WndPortal.class, "starve_yes"),
+					Messages.get(WndPortal.class, "starve_no")
 			) {
 				@Override
 				protected void onSelect(int index) {

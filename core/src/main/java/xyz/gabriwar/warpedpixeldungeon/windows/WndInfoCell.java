@@ -216,38 +216,42 @@ public class WndInfoCell extends Window {
 			if (desc.length() > 0) desc += "\n\n";
 
 			// Temperature
-			String tempLine = "_Temperature:_ " + Messages.decimalFormat("#.#", tileT) + "°C";
+			String tempLine = Messages.get(this, "temperature")
+					+ Messages.decimalFormat("#.#", tileT) + "°C";
 			if (Math.abs(feelsLike - tileT) >= 1f) {
-				tempLine += " (feels like " + Messages.decimalFormat("#.#", feelsLike) + "°C)";
+				tempLine += Messages.get(this, "feels_like",
+						Messages.decimalFormat("#.#", feelsLike));
 			}
 			desc += tempLine;
 			if (TileTemperature.nearWallTorch(cell)) {
 				desc += "\n" + Messages.get(this, "wall_torch_warmth");
 			}
 
-			// Wind (only if noticeable)
+			// Wind
 			if (wind >= 3f) {
 				float dir = ClimateManager.surfaceWindDir();
-				String[] cardinals = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
-				String cardinal = cardinals[Math.round(dir / 45f) % 8];
-				desc += "\n_Wind:_ " + Messages.decimalFormat("#.#", wind) + " m/s " + cardinal;
+				String[] cardinals = {"n", "ne", "e", "se", "s", "sw", "w", "nw"};
+				String cardinal = Messages.get(this, "cardinal_" + cardinals[Math.round(dir / 45f) % 8]);
+				desc += "\n" + Messages.get(this, "wind",
+						Messages.decimalFormat("#.#", wind), cardinal);
 			}
 
 			// Light level
 			float light = ClimateManager.localAmbientLight();
 			String lightDesc;
-			if      (light > 0.75f) lightDesc = "bright";
-			else if (light > 0.45f) lightDesc = "dim";
-			else if (light > 0.15f) lightDesc = "dark";
-			else                    lightDesc = "very dark";
-			desc += "\n_Light:_ " + lightDesc;
+			if      (light > 0.75f) lightDesc = Messages.get(this, "light_bright");
+			else if (light > 0.45f) lightDesc = Messages.get(this, "light_dim");
+			else if (light > 0.15f) lightDesc = Messages.get(this, "light_dark");
+			else                    lightDesc = Messages.get(this, "light_very_dark");
+			desc += "\n" + Messages.get(this, "light", lightDesc);
 		}
 		
 		//debug aid: the cell index and x,y of what was tapped
 		if (com.watabou.utils.DeviceCompat.isDebug()
 				|| xyz.gabriwar.warpedpixeldungeon.WPDSettings.debugUnlocked()){
-			desc += (desc.length() > 0 ? "\n\n" : "") + "_Cell:_ " + cell
-					+ " (" + cell % Dungeon.level.width() + ", " + cell / Dungeon.level.width() + ")";
+			desc += (desc.length() > 0 ? "\n\n" : "")
+					+ Messages.get(this, "cell",
+					cell, cell % Dungeon.level.width(), cell / Dungeon.level.width());
 		}
 
 		info.text( desc.length() == 0 ? Messages.get(this, "nothing") : desc );
@@ -260,12 +264,12 @@ public class WndInfoCell extends Window {
 		boolean adjacent = cell == Dungeon.hero.pos || Dungeon.level.adjacent(cell, Dungeon.hero.pos);
 
 		if (Dungeon.level.water[cell]) {
-			RedButton btnWet = new RedButton("Get Wet") {
+			RedButton btnWet = new RedButton(Messages.get(this, "get_wet")) {
 				@Override
 				protected void onClick() {
 					super.onClick();
 					if (!adjacent) {
-						GLog.w("You are too far away to wet yourself.");
+						GLog.w(Messages.get(WndInfoCell.class, "too_far_water"));
 						return;
 					}
 					float currentDiff = TileTemperature.tileTemp(cell) - Dungeon.hero.bodyTemp;
@@ -273,9 +277,9 @@ public class WndInfoCell extends Window {
 					Buff.affect(Dungeon.hero, Drenched.class, Drenched.DURATION);
 					Dungeon.hero.bodyTemp += currentDiff * 0.20f;
 					float after = Dungeon.hero.bodyTemp;
-					GLog.i("You soak yourself in the water. You are now drenched. Body temp: "
-							+ Messages.decimalFormat("#.#", before) + "°C → "
-							+ Messages.decimalFormat("#.#", after) + "°C");
+					GLog.i(Messages.get(WndInfoCell.class, "soak",
+							Messages.decimalFormat("#.#", before),
+							Messages.decimalFormat("#.#", after)));
 					Dungeon.hero.spendAndNext(5f);
 					hide();
 				}
@@ -287,37 +291,34 @@ public class WndInfoCell extends Window {
 		}
 
 		if (Dungeon.level.map[cell] == Terrain.EMBERS) {
-			RedButton btnLie = new RedButton("Warm Up") {
+			RedButton btnLie = new RedButton(Messages.get(this, "warm_up")) {
 				@Override
 				protected void onClick() {
 					super.onClick();
 					if (!adjacent) {
-						GLog.w("You are too far away to warm up on these embers.");
+						GLog.w(Messages.get(WndInfoCell.class, "too_far_embers"));
 						return;
 					}
 					float emberTemp = TileTemperature.tileTemp(cell);
 					float before = Dungeon.hero.bodyTemp;
 					float diff = emberTemp - before;
-
-					// Diminishing returns: the closer you are to ember temp, the less you gain.
-					// gain = diff * random(0.10..0.25), so each warm up is slightly different
 					float gain = diff * (0.10f + com.watabou.utils.Random.Float(0.15f));
 					Dungeon.hero.bodyTemp += gain;
 					float after = Dungeon.hero.bodyTemp;
 
 					if (after >= 45f) {
-						// Too hot! Catch fire
-						GLog.w("The embers scorch you! Body temp: "
-								+ Messages.decimalFormat("#.#", before) + "°C → "
-								+ Messages.decimalFormat("#.#", after) + "°C");
-						Buff.affect(Dungeon.hero, xyz.gabriwar.warpedpixeldungeon.actors.buffs.Burning.class).reignite(Dungeon.hero);
+						GLog.w(Messages.get(WndInfoCell.class, "scorch",
+								Messages.decimalFormat("#.#", before),
+								Messages.decimalFormat("#.#", after)));
+						Buff.affect(Dungeon.hero, xyz.gabriwar.warpedpixeldungeon.actors.buffs.Burning.class)
+								.reignite(Dungeon.hero);
 					} else if (gain > 0.5f) {
-						GLog.i("You warm up on the embers. Body temp: "
-								+ Messages.decimalFormat("#.#", before) + "°C → "
-								+ Messages.decimalFormat("#.#", after) + "°C");
+						GLog.i(Messages.get(WndInfoCell.class, "warm_on_embers",
+								Messages.decimalFormat("#.#", before),
+								Messages.decimalFormat("#.#", after)));
 					} else {
-						GLog.i("The embers barely warm you anymore. ("
-								+ Messages.decimalFormat("#.#", after) + "°C)");
+						GLog.i(Messages.get(WndInfoCell.class, "barely_warm",
+								Messages.decimalFormat("#.#", after)));
 					}
 					Dungeon.hero.spendAndNext(3f);
 					hide();

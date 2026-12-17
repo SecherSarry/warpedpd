@@ -641,7 +641,7 @@ public class WPDSettings extends GameSettings {
 	/** Back to English the first time a game with this update starts; true when it did. */
 	public static boolean resetLanguageOnce() {
 		if (getBoolean(KEY_LANG_RESET, false)) return false;
-		put(KEY_LANG, Languages.ENGLISH.code());
+		put(KEY_LANG, Languages.CHI_SMPL.code());
 		put(KEY_LANG_RESET, true);
 		return true;
 	}

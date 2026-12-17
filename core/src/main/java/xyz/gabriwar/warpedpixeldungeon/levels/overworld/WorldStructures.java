@@ -25,6 +25,8 @@
 package xyz.gabriwar.warpedpixeldungeon.levels.overworld;
 
 import xyz.gabriwar.warpedpixeldungeon.levels.Terrain;
+import xyz.gabriwar.warpedpixeldungeon.messages.Languages;
+import xyz.gabriwar.warpedpixeldungeon.messages.Messages;
 
 /**
  * The deterministic civilization layer over the wilderness: villages, the
@@ -132,20 +134,37 @@ public class WorldStructures {
 
 	//seed-anchored settlement names: syllables picked by the sector hash, so
 	//every game (and every map, sign and journal entry) agrees on them
-	private static final String[] NAME_A = { "Bel", "Cor", "Dun", "Eld", "Fal", "Gran", "Hol", "Iron",
+	private static final String[] NAME_A_EN = { "Bel", "Cor", "Dun", "Eld", "Fal", "Gran", "Hol", "Iron",
 			"Kes", "Lorn", "Mar", "Nor", "Oak", "Pell", "Quar", "Rav", "Stone", "Thorn", "Umber", "Wyn" };
-	private static final String[] NAME_B = { "a", "e", "i", "o", "u", "ar", "en", "il", "or", "un" };
-	private static final String[] NAME_C = { "burg", "by", "dale", "fell", "ford", "gate", "ham", "haven",
+	private static final String[] NAME_B_EN = { "a", "e", "i", "o", "u", "ar", "en", "il", "or", "un" };
+	private static final String[] NAME_C_EN = { "burg", "by", "dale", "fell", "ford", "gate", "ham", "haven",
 			"hollow", "mere", "moor", "mouth", "stead", "ton", "watch", "wick" };
+
+	private static final String[] NAME_A_ZH = {
+			"贝", "科", "敦", "埃", "法", "格兰", "霍", "铁",
+			"凯", "洛恩", "玛", "北", "橡", "佩", "夸", "拉",
+			"石", "棘", "赭", "温"
+	};
+	private static final String[] NAME_B_ZH = {
+			"拉", "雷", "尼", "洛", "鲁", "纳", "文", "西", "罗", "恩"
+	};
+	private static final String[] NAME_C_ZH = {
+			"堡", "庄", "谷", "岗", "渡", "门", "村", "港",
+			"洼", "湖", "原", "口", "镇", "屯", "哨", "湾"
+	};
 
 	/** The name of the settlement in this sector. */
 	public static String villageName( long seed, int sx, int sy ){
 		long h = hash( seed ^ 0x9ABE5L, sx, sy );
-		String a = NAME_A[(int)Math.floorMod( h, NAME_A.length )];
-		String c = NAME_C[(int)Math.floorMod( h >> 8, NAME_C.length )];
+		boolean zh = Languages.CHI_SMPL.equals( Messages.lang() );
+		String[] aArr = zh ? NAME_A_ZH : NAME_A_EN;
+		String[] bArr = zh ? NAME_B_ZH : NAME_B_EN;
+		String[] cArr = zh ? NAME_C_ZH : NAME_C_EN;
+		String a = aArr[(int)Math.floorMod( h, aArr.length )];
+		String c = cArr[(int)Math.floorMod( h >> 8, cArr.length )];
 		//half the names take a middle syllable
 		if (((h >> 16) & 1) == 0){
-			return a + NAME_B[(int)Math.floorMod( h >> 20, NAME_B.length )] + c;
+			return a + bArr[(int)Math.floorMod( h >> 20, bArr.length )] + c;
 		}
 		return a + c;
 	}

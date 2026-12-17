@@ -57,6 +57,7 @@ import xyz.gabriwar.warpedpixeldungeon.items.scrolls.exotic.ScrollOfAscension;
 import xyz.gabriwar.warpedpixeldungeon.levels.features.LevelTransition;
 import xyz.gabriwar.warpedpixeldungeon.levels.overworld.OverworldLevel;
 import xyz.gabriwar.warpedpixeldungeon.levels.overworld.WorldStructures;
+import xyz.gabriwar.warpedpixeldungeon.messages.Languages;
 import xyz.gabriwar.warpedpixeldungeon.messages.Messages;
 import xyz.gabriwar.warpedpixeldungeon.plants.Musclemoss;
 import xyz.gabriwar.warpedpixeldungeon.utils.GLog;
@@ -176,18 +177,33 @@ public final class Delves {
 		if (level <= 25) return Math.min( 4, (level - 1) / 5 );
 		return (int)Math.floorMod( hash( seed ^ 0x2E610L, sx, sy ) >>> 16, 5 );
 	}
-
-	private static final String[] NAME_A = { "Ash", "Black", "Bone", "Cold", "Dread", "Dusk", "Grey", "Grim",
-			"Hollow", "Iron", "Mire", "Night", "Raven", "Rot", "Salt", "Shade", "Silent", "Thorn", "Wither", "Wolf" };
-	private static final String[] NAME_B = { "barrow", "crypt", "deep", "delve", "hold", "pit", "vault",
-			"warren", "maw", "undercroft" };
+	private static final String[] NAME_A_EN = {
+			"Ash", "Black", "Bone", "Cold", "Dread", "Dusk", "Grey", "Grim",
+			"Hollow", "Iron", "Mire", "Night", "Raven", "Rot", "Salt", "Shade",
+			"Silent", "Thorn", "Wither", "Wolf"
+	};
+	private static final String[] NAME_A_ZH = {
+			"烬", "黑", "骨", "寒", "怖", "暮", "灰", "阴",
+			"幽", "铁", "泥", "夜", "鸦", "腐", "盐", "影",
+			"寂", "棘", "枯", "狼"
+	};
+	private static final String[] NAME_B_EN = {
+			"barrow", "crypt", "deep", "delve", "hold", "pit", "vault",
+			"warren", "maw", "undercroft"
+	};
+	private static final String[] NAME_B_ZH = {
+			"冢", "墓", "渊", "坑", "堡", "阱", "窖", "穴", "喉", "宫"
+	};
 
 	/** The name of the barrow in this sector. */
 	public static String name( long seed, int sx, int sy ){
 		long h = hash( seed ^ 0x9A3E5L, sx, sy );
-		String a = NAME_A[(int)Math.floorMod( h, NAME_A.length )];
-		String b = NAME_B[(int)Math.floorMod( h >> 12, NAME_B.length )];
-		return a + " " + Messages.titleCase( b );
+		boolean zh = Languages.CHI_SMPL.equals( Messages.lang() );
+		String[] aArr = zh ? NAME_A_ZH : NAME_A_EN;
+		String[] bArr = zh ? NAME_B_ZH : NAME_B_EN;
+		String a = aArr[(int)Math.floorMod( h, aArr.length )];
+		String b = bArr[(int)Math.floorMod( h >> 12, bArr.length )];
+		return a + Messages.titleCase( b );
 	}
 
 	// ------------------------------------------------------------- the barrows entered

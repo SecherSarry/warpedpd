@@ -317,35 +317,35 @@ public class WndHero extends WndTabbed {
 
 			float tileT  = TileTemperature.tileTemp(hero.pos);
 			float feelsT = TileTemperature.feelsLikeAt(hero.pos);
-			statSlot( "Tile temp", Messages.decimalFormat("#.#", tileT) + "°C" );
+			statSlot( Messages.get(this, "tile_temp"), Messages.decimalFormat("#.#", tileT) + "°C" );
 			if (Math.abs(feelsT - tileT) >= 1f)
-				statSlot( "Feels like", Messages.decimalFormat("#.#", feelsT) + "°C" );
+				statSlot( Messages.get(this, "feels_like"), Messages.decimalFormat("#.#", feelsT) + "°C" );
 			if (!Float.isNaN(hero.bodyTemp))
-				statSlot( "Body temp", Messages.decimalFormat("#.#", hero.bodyTemp) + "°C" );
+				statSlot( Messages.get(this, "body_temp"), Messages.decimalFormat("#.#", hero.bodyTemp) + "°C" );
 
 			pos += GAP;
 
-			// Weather
-			String weather = ClimateManager.weatherState().toString().toLowerCase().replace('_', ' ');
-			statSlot( "Weather", weather );
-			statSlot( "Cloud cover", (int)(ClimateManager.cloudCover() * 100) + "%" );
+// Weather
+			String weatherKey = "weather_" + ClimateManager.weatherState().toString().toLowerCase();
+			statSlot( Messages.get(this, "weather"), Messages.get(this, weatherKey) );
+			statSlot( Messages.get(this, "cloud_cover"), (int)(ClimateManager.cloudCover() * 100) + "%" );
 
 			float wind = ClimateManager.localWindSpeed();
 			if (wind >= 1f) {
 				float dir = ClimateManager.surfaceWindDir();
-				String[] cardinals = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
-				String cardinal = cardinals[Math.round(dir / 45f) % 8];
-				statSlot( "Wind", Messages.decimalFormat("#.#", wind) + " m/s " + cardinal );
+				String[] cardinals = {"n", "ne", "e", "se", "s", "sw", "w", "nw"};
+				String cardinal = Messages.get(this, "cardinal_" + cardinals[Math.round(dir / 45f) % 8]);
+				statSlot( Messages.get(this, "wind"), Messages.decimalFormat("#.#", wind) + " m/s " + cardinal );
 			}
 
 			float precipRate = ClimateManager.localPrecipRate();
 			if (precipRate > 0f) {
 				PrecipType pt = ClimateManager.localPrecipType();
-				String precipName = pt == PrecipType.SNOW     ? "Snow" :
-				                    pt == PrecipType.BLIZZARD  ? "Blizzard" : "Rain";
-				String intensity  = precipRate < 0.3f ? "light" :
-				                    precipRate < 0.7f ? "moderate" : "heavy";
-				statSlot( precipName, intensity );
+				String precipKey = pt == PrecipType.SNOW     ? "precip_snow" :
+						pt == PrecipType.BLIZZARD ? "precip_blizzard" : "precip_rain";
+				String intensityKey = precipRate < 0.3f ? "precip_light" :
+						precipRate < 0.7f ? "precip_moderate" : "precip_heavy";
+				statSlot( Messages.get(this, precipKey), Messages.get(this, intensityKey) );
 			}
 
 			pos += GAP;
