@@ -65,6 +65,13 @@ public class FleecingTrap extends Trap {
 			ch.destroy();
 			ch.sprite.killAndErase();
 			CellEmitter.get(pos).burst(ShadowParticle.UP, 5);
+
+			// the spent plate must read as spent in the renderer, which draws the trap
+			// registered in the level (active ? color : BLACK), not this instance. The sokoban
+			// levels then lay a wool rug over the cell, which drops the trap from the map
+			// altogether; disarming first also covers callers that leave the cell as it was
+			Trap registered = Dungeon.level.traps.get( pos );
+			if (registered != null && registered != this) registered.disarm();
 			return;
 		}
 

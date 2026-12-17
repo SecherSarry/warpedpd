@@ -87,6 +87,15 @@ public class ChangeSheepTrap extends Trap {
 			} finally {
 				changing = false;
 			}
+
+			// The plate a sheep has just changed on is spent, and the level marks its cell
+			// INACTIVE_TRAP - but the icon the renderer draws is the trap registered in
+			// Dungeon.level.traps (TerrainFeaturesTilemap: active ? color : BLACK), never this
+			// throwaway instance. Left active, the plate kept its bright, armed diamond after
+			// every change. Level.set() keeps a trap on an INACTIVE_TRAP cell, so disarming it
+			// here is what turns the icon black (and stops pressCell from firing it again).
+			Trap registered = Dungeon.level.traps.get( pos );
+			if (registered != null && registered != this) registered.disarm();
 		}
 	}
 }

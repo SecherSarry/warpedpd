@@ -33,6 +33,7 @@ import xyz.gabriwar.warpedpixeldungeon.effects.Speck;
 import xyz.gabriwar.warpedpixeldungeon.effects.particles.ShadowParticle;
 import xyz.gabriwar.warpedpixeldungeon.levels.Terrain;
 import xyz.gabriwar.warpedpixeldungeon.sprites.SokobanBlackSheepSprite;
+import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
 public class SheepSokobanBlack extends NPC {
@@ -58,44 +59,66 @@ public class SheepSokobanBlack extends NPC {
 		return false;
 	}
 
-	private int countFleeceTraps( int start, int dist ) {
-		int count = 0;
-		for (int cell = 0; cell < Dungeon.level.length(); cell++) {
-			if (Dungeon.level.avoid[cell]
-					&& Actor.findChar( cell ) == null
-					&& Dungeon.level.map[ cell ] == Terrain.FLEECING_TRAP
-					&& Dungeon.level.distance( start, cell ) < dist) {
-				count++;
+	/** The farthest fleecing trap the sheep can reach in five steps, or -1 when the floor has none
+	 *  that near. The reachable cells are walked out from the sheep (five steps in any of the eight
+	 *  directions over passable ground, walls stop the walk), every trap among them is a candidate,
+	 *  and the one farthest from the sheep wins - at random among equals. Replaces the old probe of
+	 *  100 random cells over the whole floor, which on a sparse floor often found nothing at all and
+	 *  left the sheep to vanish with a trap well in reach. */
+	private int fleeceCell( int start ) {
+		final int RANGE = 5;
+		int width = Dungeon.level.width();
+		int size = Dungeon.level.length();
+
+		int[] steps = new int[size];
+		java.util.Arrays.fill( steps, -1 );
+		steps[start] = 0;
+
+		java.util.ArrayDeque<Integer> open = new java.util.ArrayDeque<>();
+		open.add( start );
+
+		java.util.ArrayList<Integer> best = new java.util.ArrayList<>();
+		int bestSteps = -1;
+
+		while (!open.isEmpty()) {
+			int cell = open.poll();
+
+			if (steps[cell] > 0 && Dungeon.level.map[cell] == Terrain.FLEECING_TRAP
+					&& Actor.findChar( cell ) == null) {
+				if (steps[cell] > bestSteps) {
+					bestSteps = steps[cell];
+					best.clear();
+					best.add( cell );
+				} else if (steps[cell] == bestSteps) {
+					best.add( cell );
+				}
+			}
+
+			if (steps[cell] >= RANGE) continue;
+
+			int cx = cell % width;
+			int cy = cell / width;
+
+			for (int dir : PathFinder.NEIGHBOURS8) {
+				int next = cell + dir;
+				if (next < 0 || next >= size) continue;
+				//wrap-proof: a step lands on a neighbour of the cell, never on another row's end
+				if (Math.abs( next % width - cx ) > 1 || Math.abs( next / width - cy ) > 1) continue;
+				if (steps[next] != -1) continue;
+				if (!Dungeon.level.passable[next] && !Dungeon.level.avoid[next]) continue;
+				steps[next] = steps[cell] + 1;
+				open.add( next );
 			}
 		}
-		return count;
-	}
 
-	private int randomFleeceCell( int start, int dist ) {
-		int cell;
-		int count = 100;
-		do {
-			cell = Random.Int( Dungeon.level.length() );
-			if (count-- <= 0) {
-				return -1;
-			}
-		} while (!Dungeon.level.avoid[cell]
-				|| Actor.findChar( cell ) != null
-				|| Dungeon.level.map[ cell ] != Terrain.FLEECING_TRAP
-				|| Dungeon.level.distance( start, cell ) > dist);
-		return cell;
+		return best.isEmpty() ? -1 : best.get( Random.Int( best.size() ) );
 	}
 
 	@Override
 	public boolean interact( Char c ) {
-		int traps = countFleeceTraps( pos, 5 );
-		int newPos = -1;
+		int newPos = fleeceCell( pos );
 		int curPos = pos;
 		boolean moved = false;
-
-		if (traps > 0) {
-			newPos = randomFleeceCell( pos, 5 );
-		}
 
 		if (newPos == -1) {
 			yell( Random.element( QUOTES ) );
@@ -106,8 +129,10 @@ public class SheepSokobanBlack extends NPC {
 		} else {
 			yell( "BAA!" );
 			CellEmitter.get( pos ).start( Speck.factory( Speck.LIGHT ), 0.2f, 3 );
-			pos = newPos;
-			move( pos );
+			//the hop has to be walked, not assigned: setting pos first left the sprite behind, so
+			//the sheep vanished where it stood instead of jumping onto the trap it fleeced
+			moveSprite( curPos, newPos );
+			move( newPos );
 			moved = true;
 		}
 

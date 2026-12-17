@@ -227,7 +227,9 @@ public class SokobanTeleportLevel extends Level {
 		teleportspots[2] = 23 + width() * 5;
 		teleportspots[3] = 32 + width() * 5;
 		teleportspots[4] = 4 + width() * 6;
-		teleportspots[5] = 25 + width() * 7;
+		//the well the map draws at (25,8): (25,7) is plain floor, and a well missing from this
+		//list is a well that never fires (portArray stays -1 in occupyCell)
+		teleportspots[5] = 25 + width() * 8;
 		teleportspots[6] = 42 + width() * 8;
 		teleportspots[7] = 10 + width() * 9;
 		teleportspots[8] = 2 + width() * 10;

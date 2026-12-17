@@ -55,14 +55,18 @@ public class SheepSokobanSwitch extends NPC {
 
 	@Override
 	public boolean interact( Char c ) {
-		int curPos = pos;
+		int sheepPos = pos;
+		// the hero's cell must be read before he moves: c.pos has already become sheepPos by
+		// the time the sheep steps, which sent it to the cell it stood on all along
+		int heroPos = c.pos;
 
 		yell( Random.element( QUOTES ) );
-		moveSprite( pos, c.pos );
-		move( c.pos );
 
-		c.sprite.move( c.pos, curPos );
-		c.move( curPos );
+		c.sprite.move( heroPos, sheepPos );
+		c.move( sheepPos );
+		
+		moveSprite( sheepPos, heroPos );
+		move( heroPos );
 
 		Dungeon.hero.spend( 1 / Dungeon.hero.speed() );
 		Dungeon.hero.busy();
