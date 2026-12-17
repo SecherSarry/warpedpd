@@ -492,8 +492,8 @@ public class WndInfoItem extends WndTabbed {
 	private float layoutContent(){
 		float y = 0;
 		if (parts.isEmpty()){
-			info.setPos( 0, 0 );
-			return info.height();
+			info.setPos( 0,  GAP );
+			return GAP + info.height() + GAP;
 		}
 		for (Part p : parts){
 			p.place( y, width );
